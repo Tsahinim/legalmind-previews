@@ -660,3 +660,10 @@ html{scroll-padding-top:90px}
   .lede{font-size:18.5px!important;line-height:1.42!important}
 }
 @media (max-width:760px){.lede{font-size:18px!important;line-height:1.4!important}}
+.kick .zf{display:none}
+@media (max-width:760px){
+  /* "on Zoom, free" stands out next to the webinar tag */
+  .kick{justify-content:flex-start;align-items:center}
+  .kick .zf{display:inline-block;font-style:normal;font-weight:700;font-size:17px;color:var(--accent2);background:#dbf3e5;border:2px solid var(--accent2);border-radius:999px;padding:5px 12px;line-height:1.1}
+  .facts li:nth-child(3),.facts li:nth-child(4){display:none!important}
+}

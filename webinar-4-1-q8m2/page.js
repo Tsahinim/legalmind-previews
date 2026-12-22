@@ -80,7 +80,7 @@
     if (!h || !inf) return;
     if (innerWidth <= 760) {   // phone: the copy sits in a sheet at the bottom; the agents use the picture above it
       var bar = document.querySelector('.bar'), hc = document.querySelector('.hero-copy');
-      B = { top: bar.getBoundingClientRect().bottom + 6, bot: hc.getBoundingClientRect().top - 6 }; return;
+      B = { top: bar.offsetHeight + 6, bot: hc.getBoundingClientRect().top + scrollY - 6 }; return;   // page coordinates, so a load while scrolled does not hide them
     }
     B = { top: h.getBoundingClientRect().bottom, bot: inf.getBoundingClientRect().top };
   }
