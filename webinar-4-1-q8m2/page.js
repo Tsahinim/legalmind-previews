@@ -135,7 +135,10 @@
       }
       var ox = OUT[i][0] * D.H * 0.6, oy = OUT[i][1] * D.H * 0.45;
       var bob = reduce ? 0 : Math.sin(t * 1.1 + i * 1.7) * 7;
-      var x = D.x + hx + (ox - hx) * k - mx * 18 * (1 + i * .2), y = D.y + hy + (oy - hy) * k + bob - my * 12;
+      // a phone has no mouse to stir them, so there each mark also drifts on its own slow loop
+      var dx = 0, dy = 0;
+      if (small && !reduce) { dx = Math.sin(t * 0.55 + i * 2.3) * 9; dy = Math.cos(t * 0.8 + i * 1.3) * 5; }
+      var x = D.x + hx + (ox - hx) * k - mx * 18 * (1 + i * .2) + dx, y = D.y + hy + (oy - hy) * k + bob + dy - my * 12;
       if (k < 0.05) x = Math.min(innerWidth - size * 0.6, Math.max(size * 0.6, x));
       P.push({ x: x, y: y, k: k });
     });
