@@ -554,3 +554,36 @@ html{scroll-padding-top:90px}
   .hero-copy{margin-top:clamp(226px,28.5svh,284px)!important}
 }
 @media (max-width:760px){.hero-copy{margin-top:clamp(240px,30svh,290px)!important}}
+/* phone: group the text into framed blocks so it reads as three clear parts, not one long text */
+@media (max-width:760px){
+  .who3{background:#e3f1ec;border-radius:16px;padding:10px 12px;gap:0!important}
+  .who3 li{padding:6px 0}
+  .who3 li+li{border-top:1.5px solid #cfe3dc}
+  .info>.f{background:#fffdf9!important;border-radius:16px!important;padding:10px 14px 12px!important;box-shadow:0 2px 0 #e2ddd2!important}
+  .info{margin-top:10px!important}
+  .act{margin-top:10px!important}
+  .lede{font-size:16px!important;line-height:1.45!important}
+  .hero-copy{margin-top:clamp(232px,29svh,290px)!important}
+}
+@media (max-width:760px){
+  .who3 b{font-size:15.5px!important}
+  .who3 img{width:38px;height:38px}
+  .facts{display:grid!important;grid-template-columns:max-content max-content 1fr;gap:2px 0!important}
+  .facts li:nth-child(1),.facts li:nth-child(2){font-size:19px!important}
+  .facts li:nth-child(1){grid-area:1/1}.facts li:nth-child(2){grid-area:1/2}
+  .facts li:nth-child(3){grid-area:2/1}.facts li:nth-child(4){grid-area:2/2}
+  .hero-copy{margin-top:clamp(228px,28.5svh,290px)!important}
+}
+@media (max-width:760px){
+  /* both blocks on the same warm white as the page, a soft edge instead of a blue fill */
+  .who3{background:#fffdf9!important;box-shadow:0 2px 0 #e2ddd2}
+  .who3 li+li{border-top-color:#ece6da!important}
+  /* facts: date and time on line one, zoom and price on line two */
+  .facts{display:flex!important;flex-wrap:wrap}
+  .facts li{grid-area:auto!important}
+  .facts li:nth-child(2),.facts li:nth-child(4){flex-grow:1}
+}
+@media (max-width:760px){
+  .who3,.info>.f{background:#dbf3e5!important;box-shadow:0 2px 0 #b9e3cb!important}
+  .who3 li+li{border-top-color:#bfe5cf!important}
+}
