@@ -691,3 +691,4 @@ html{scroll-padding-top:90px}
   .kick{margin-bottom:0!important}
   #h1 .h1b{margin-top:1px!important}
 }
+@media (max-width:760px){.kick{margin-bottom:8px!important}}
