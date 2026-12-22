@@ -642,3 +642,16 @@ html{scroll-padding-top:90px}
   .lede{font-size:17.5px!important;line-height:1.45!important}
   .hero-copy{margin-top:clamp(206px,25.5svh,270px)!important}
 }
+/* phone: the door area back to its full height; the room comes from tighter spacing instead */
+@media (max-width:760px){
+  .hero-copy{margin-top:clamp(240px,30svh,290px)!important;padding-top:16px!important}
+  .kick{margin-bottom:6px!important}
+  .h1b{font-size:12.8vw!important}
+  .lede{margin-top:8px!important}
+  .who3{margin-top:10px!important;padding:7px 4px!important}
+  .who3 img{width:70px!important;height:70px!important;margin-bottom:2px}
+  .who3 b{font-size:13.5px!important}
+  .info{margin-top:8px!important}
+  .info>.f{padding:7px 14px 8px!important}
+  .act{margin-top:8px!important}
+}
