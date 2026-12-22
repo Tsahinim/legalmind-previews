@@ -93,6 +93,23 @@
     [gl, po].forEach(function (el) { if (el) el.style.height = hh ? hh + 'px' : ''; });
     window.dispatchEvent(new Event('resize'));
   }
+  /* desktop: if the window is too short for the whole first screen, the text column is drawn a little smaller (zoom keeps letters sharp),
+     so the date box and the key always end inside the window and nothing is cut at the bottom */
+  function fitCopy() {
+    var hc = document.querySelector('.hero-copy'), inf = document.querySelector('.hero-copy .info'), bar = document.querySelector('.bar');
+    if (!hc || !inf) return;
+    hc.style.zoom = ''; hc.style.paddingTop = '';
+    if (innerWidth <= 760) return;
+    var P = parseFloat(getComputedStyle(hc).paddingTop) || 0;
+    var top = bar ? bar.getBoundingClientRect().bottom + scrollY + 6 : P;
+    var end = inf.getBoundingClientRect().bottom + scrollY - hc.getBoundingClientRect().top - scrollY + 22;   // content bottom inside the column, with room for the key's edge
+    var room = innerHeight - top, need = end - P;
+    if (need <= room) return;
+    var z = Math.max(0.72, room / need);
+    hc.style.zoom = z; hc.style.paddingTop = (top / z) + 'px';
+  }
+  fitCopy(); setTimeout(fitCopy, 700); if (document.fonts) document.fonts.ready.then(fitCopy);
+  addEventListener('resize', fitCopy);
   var D = door(); addEventListener('resize', function () { fitHall(); D = door(); band(); });
   fitHall(); setTimeout(fitHall, 600); if (document.fonts) document.fonts.ready.then(fitHall);
   setTimeout(band, 1200); if (document.fonts) document.fonts.ready.then(band);
