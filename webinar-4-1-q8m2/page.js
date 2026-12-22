@@ -78,6 +78,10 @@
   function band() {
     var h = document.querySelector('.hero-copy h1'), inf = document.querySelector('.hero-copy .info');
     if (!h || !inf) return;
+    if (innerWidth <= 760) {   // phone: the copy sits in a sheet at the bottom; the agents use the picture above it
+      var bar = document.querySelector('.bar'), hc = document.querySelector('.hero-copy');
+      B = { top: bar.getBoundingClientRect().bottom + 6, bot: hc.getBoundingClientRect().top - 6 }; return;
+    }
     B = { top: h.getBoundingClientRect().bottom, bot: inf.getBoundingClientRect().top };
   }
   var D = door(); addEventListener('resize', function () { D = door(); band(); });

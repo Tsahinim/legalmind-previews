@@ -353,3 +353,109 @@ main section:not(.hero) .box:not(.formbox)>.f{box-shadow:12px 12px 0 var(--accen
 .cb .n.in{transform:translateY(55%);opacity:0;transition:none}
 .cb .n.out{transform:translateY(-55%);opacity:0}
 .cd{direction:ltr}  /* days on the left, seconds on the right, like a clock */
+
+/* ================= one design language (unified pass) =================
+   rounded corners everywhere, one kind of depth: a solid extruded edge in teal shades plus a soft shadow.
+   nothing that carries text leans or tilts. */
+:root{--r:22px;--rs:14px;--ext-card:0 1px 0 #cfe7df,0 2px 0 #c3e1d8,0 3px 0 #b7dbd0,0 4px 0 #abd5c9,0 5px 0 #9fd0c2,0 6px 0 #93caba,0 7px 0 #87c4b3,0 8px 0 #7bbeab,0 9px 0 #6fb8a4,0 22px 30px -14px rgba(11,22,38,.28);
+  --ext-key:0 1px 0 #0d7d75,0 2px 0 #0c756e,0 3px 0 #0b6e67,0 4px 0 #09665f,0 5px 0 #085f58,0 6px 0 #075751,0 12px 18px -8px rgba(11,22,38,.4);--ext-sm:0 1px 0 #d9ebe5,0 2px 0 #c6e2d9,0 3px 0 #b2d8cd,0 4px 0 #9fcfc1,0 5px 0 #8cc6b5,0 10px 14px -8px rgba(11,22,38,.22)}
+.box>.e{display:none!important}
+.box,.box.rv.in,.ready .hero-copy>.info,main section:not(.hero) .box,main section:not(.hero) .box.rv.in{transform:none!important}
+main section:not(.hero) .box.rv{transform:translateY(32px)!important}
+main section:not(.hero) .box.rv.in{transform:none!important}
+.box>.f,main section:not(.hero) .box:not(.formbox)>.f{border-radius:var(--r);box-shadow:var(--ext-card);border-bottom:0}
+.formbox>.f{box-shadow:var(--ext-card)}
+
+/* buttons: rounded block with a solid teal edge; it presses down */
+.key,.key-sm,.key-lg{transform:none!important}
+.key::before{display:none}
+.key span{transform:none;border-radius:var(--rs);box-shadow:var(--ext-key);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s}
+.key:hover span{background:var(--accent2);transform:translateY(-2px)}
+.key:active span{transform:translateY(5px);box-shadow:0 1px 0 #0d7d75,0 4px 10px -6px rgba(11,22,38,.4)}
+.dock{transform:translateY(140%)!important}.dock.on{transform:none!important}
+
+/* type: fewer levels; the first line of the headline is part of the headline */
+.h1a{font:700 clamp(40px,3.8vw,62px)/.95 var(--display)!important;margin-bottom:4px}
+.kick{border-radius:999px}
+@media (min-width:761px){.kick{padding:7px 16px!important;margin-inline-start:0!important;font-size:clamp(17px,1.3vw,20px)!important}
+  .lede{border-radius:var(--rs);margin-inline-start:0!important}}
+.info>.f{padding:22px 26px 24px}
+
+/* pictures and panels share the same corners */
+.room-pic,.seal,.qa-faces img,.panel,.p-tabs span,.tg b,.partners.big{border-radius:var(--r)}
+.p-tabs span,.tg b{border-radius:10px}
+.card .who{border-radius:18px;overflow:hidden}
+.qa-faces img{border-radius:50%}
+input,select,textarea{border-radius:12px}
+details{border-radius:18px;box-shadow:var(--ext-sm);margin-bottom:20px}
+.privacy{border-radius:12px}
+.cube>span{border-radius:12px}
+.swarm img{border-radius:16px}
+
+/* speakers: the photo leads, the bio is quiet, "what you get" is the thing to read */
+.room{grid-template-columns:minmax(200px,.52fr) 1.48fr!important;align-items:center}
+.room.flip{grid-template-columns:1.48fr minmax(200px,.52fr)!important}
+.card{max-width:920px}
+.card>.f{grid-template-columns:minmax(0,clamp(250px,25vw,370px)) 1fr!important;row-gap:14px}
+.part{display:inline-block;justify-self:start;background:var(--mint);color:var(--accent2);border-radius:999px;padding:6px 16px;font-size:17px;margin-bottom:4px}
+.card .bio{font-size:18px;color:var(--muted)}
+.card .get{background:#eef7f3;border-radius:var(--rs);padding:16px 18px;font-size:19px;margin-top:0}
+.qa .part{margin-bottom:10px}
+
+/* one rhythm between sections */
+.agents,.why,.reg{padding-top:clamp(70px,8vw,130px)!important;padding-bottom:clamp(70px,8vw,130px)!important}
+.faq{padding-top:clamp(60px,7vw,110px)}
+.room{margin-bottom:clamp(60px,7vw,110px)}
+.sum{margin-top:clamp(50px,6vw,90px)}
+
+@media (max-width:900px){.room,.room.flip{grid-template-columns:1fr!important}}
+@media (max-width:760px){
+  .card>.f{grid-template-columns:1fr!important}
+  /* phone first screen: the hall fills the top, the words sit in one clean sheet at the bottom */
+  .hero-copy{inset:auto 0 0 0!important;top:auto!important;width:auto;padding:20px 18px 18px!important;background:var(--cream);
+    border-radius:28px 28px 0 0;justify-content:flex-start!important;box-shadow:0 -14px 30px -10px rgba(11,22,38,.35)}
+  .kick,.hero-copy h1{background:none!important;margin:0!important;padding:0!important}
+  .kick{font-size:15px!important;color:var(--accent2);margin-bottom:6px!important}
+  .h1a{font-size:32px!important}
+  .h1b{font-size:13.6vw!important}
+  .info{margin-top:14px!important}
+  .info>.f{background:none!important;padding:0!important;box-shadow:none!important}
+  .date{font-size:22px!important}.where{font-size:17px!important}
+  .act{margin-top:12px!important}
+  .key span{min-height:56px}
+}
+@media (max-width:760px){.kick{font-size:18px!important;line-height:1.35}}
+.panel li{background:none;border-bottom:2px solid var(--cream2)}
+@media (min-width:761px){.kick{font-size:clamp(20px,1.6vw,24px)!important}}
+/* the four facts of the event, each with its own small icon: you know when, where and how much at a glance */
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.facts li{display:flex;align-items:center;gap:8px;background:var(--mint);border-radius:999px;padding:8px 14px 8px 16px;font:600 clamp(18px,1.5vw,22px)/1.2 var(--text);color:var(--ink)}
+.facts svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.facts .free{background:var(--accent2);color:#fff}.facts .free svg{stroke:#fff}
+/* the plan at a glance: who teaches what, before the long cards */
+.plan{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px);margin:0 0 clamp(50px,6vw,90px)}
+.plan a{display:flex;align-items:center;gap:14px;height:100%;padding:14px;background:#fffdf9;border-radius:18px;color:var(--ink);text-decoration:none;box-shadow:var(--ext-sm);transition:transform .2s var(--ease)}
+.plan a:hover{transform:translateY(-3px)}
+.plan img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.plan .trio{display:flex;flex:none}.plan .trio img{width:40px;height:40px;border:3px solid #fffdf9;margin-inline-start:-14px}.plan .trio img:first-child{margin-inline-start:0}
+.plan span{display:flex;flex-direction:column;gap:3px;font-size:16px;color:var(--muted);line-height:1.3}
+.plan b{font-size:clamp(18px,1.35vw,20px);color:var(--ink);line-height:1.25}
+@media (max-width:1100px){.plan{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  .plan{grid-template-columns:1fr;gap:12px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .facts li{font-size:17px!important;padding:8px 12px;border-radius:14px}
+}
+html{scroll-padding-top:90px}
+.plan .trio{flex-direction:row;gap:0}
+@media (max-width:760px){
+  .facts{grid-template-columns:repeat(3,auto);justify-content:start}
+  .facts li:first-child{grid-column:1/-1;justify-self:start}
+  .facts li{font-size:17px!important}
+}
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr 1fr!important}
+  .facts li:first-child{grid-column:auto!important}
+  .facts li{white-space:nowrap;justify-content:flex-start;font-size:16.5px!important;padding:8px 10px!important;gap:6px}
+  .facts svg{width:19px;height:19px}
+}
