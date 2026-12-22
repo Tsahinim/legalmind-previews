@@ -745,3 +745,12 @@ html{scroll-padding-top:90px}
 @media (min-width:1600px) and (min-height:940px){ .who3 img{width:144px!important;height:144px!important} }
 @media (min-width:1600px) and (min-height:940px){ .hero-copy{padding-top:122px!important} }
 @media (min-width:761px){ .hero-copy{justify-content:flex-start!important;min-height:0!important} }
+/* desktop: topic lines under the speakers removed (the sections below say it); the room goes to their faces */
+@media (min-width:761px){
+  .who3 em{display:none!important}
+  .who3 img{width:146px!important;height:146px!important}
+}
+@media (min-width:1600px) and (min-height:940px){ .who3 img{width:166px!important;height:166px!important} }
+@media (min-width:761px) and (max-height:860px){ .who3 img{width:122px!important;height:122px!important} }
+@media (min-width:761px) and (max-height:800px) and (min-height:721px){ .who3 img{width:118px!important;height:118px!important} }
+@media (min-width:761px) and (max-height:720px){ .who3 img{width:92px!important;height:92px!important} }
