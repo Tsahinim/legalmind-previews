@@ -676,11 +676,11 @@ html{scroll-padding-top:90px}
   #h1{text-align:center!important}
   #h1 .h1a,#h1 .h1b{display:block;text-align:center!important}
 }
-/* the "save my seat" button floats gently up and down; its shadow stretches and tightens with it */
-@keyframes keyFloat{
-  0%,100%{translate:0 0;box-shadow:0 6px 0 #0a3a34,0 14px 20px -8px rgba(11,22,38,.45)}
-  50%{translate:0 -5px;box-shadow:0 11px 0 #0a3a34,0 24px 26px -10px rgba(11,22,38,.32)}
+/* the "save my seat" key presses itself now and then: it sinks onto its 3D edge and springs back */
+@keyframes keyPress{
+  0%,62%,80%,100%{translate:0 0;box-shadow:0 5px 0 #0a3a34,0 10px 14px -8px rgba(11,22,38,.4)}
+  68%,72%{translate:0 4px;box-shadow:0 1px 0 #0a3a34,0 3px 6px -4px rgba(11,22,38,.35)}
 }
-.act .key{animation:keyFloat 2.6s ease-in-out infinite}
+.act .key{animation:keyPress 2.8s ease-in-out infinite}
 .act .key:hover,.act .key:active{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.act .key{animation:none}}

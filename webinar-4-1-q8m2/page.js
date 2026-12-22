@@ -123,6 +123,7 @@
     sp += (heroProg() - sp) * 0.12;
     var small = innerWidth < 760, size = small ? Math.max(34, Math.min(48, (B.bot - B.top) / 3.2)) : 64;
     var hideAll = small && B.bot - B.top < 80;
+    var P = [];
     tiles.forEach(function (el, i) {
       var k = reduce ? 0 : ease(sp, 0.08 + i * 0.03, 0.55 + i * 0.03);
       var H0 = small ? HOMEM[i] : HOME[i];
@@ -136,6 +137,18 @@
       var bob = reduce ? 0 : Math.sin(t * 1.1 + i * 1.7) * 7;
       var x = D.x + hx + (ox - hx) * k - mx * 18 * (1 + i * .2), y = D.y + hy + (oy - hy) * k + bob - my * 12;
       if (k < 0.05) x = Math.min(innerWidth - size * 0.6, Math.max(size * 0.6, x));
+      P.push({ x: x, y: y, k: k });
+    });
+    // keep the marks apart: two may touch at most, never sit on each other
+    var gap = size * 1.12;
+    for (var it = 0; it < 6; it++) for (var a = 0; a < P.length; a++) for (var b2 = a + 1; b2 < P.length; b2++) {
+      var dx = P[b2].x - P[a].x, dy = P[b2].y - P[a].y, d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      if (d < gap) { var push = (gap - d) / 2, ux = dx / d, uy = dy / d;
+        P[a].x -= ux * push; P[a].y -= uy * push; P[b2].x += ux * push; P[b2].y += uy * push; }
+    }
+    tiles.forEach(function (el, i) {
+      var x = P[i].x, y = P[i].y, k = P[i].k;
+      x = Math.min(innerWidth - size * 0.6, Math.max(size * 0.6, x));
       var sc = 1 + k * 1.8, rot = Math.sin(t * .6 + i) * 10 + mx * 24;
       el.style.setProperty('--s', size + 'px');
       el.style.transform = 'translate3d(' + (x - size / 2) + 'px,' + (y - size / 2) + 'px,0) rotateY(' + rot + 'deg) rotateX(' + (my * -20 + 8) + 'deg) scale(' + sc + ')';
