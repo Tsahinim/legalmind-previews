@@ -522,3 +522,30 @@ html{scroll-padding-top:90px}
   .h1a{font-size:clamp(50px,4.6vw,76px)!important;color:var(--accent2)!important;
     text-shadow:0 0 3px #fffdf9,0 0 10px rgba(255,253,249,.95),0 0 26px rgba(255,253,249,.8)}
 }
+/* ===== phone first screen, round 2: explain the webinar and show the three speakers before any scroll ===== */
+.who3{display:none}
+@media (max-width:760px){
+  .stage{height:auto!important;min-height:0!important;overflow:visible!important}
+  .hero-copy{position:relative!important;inset:auto!important;margin-top:clamp(270px,36svh,330px)!important}
+  .kick span{display:none}
+  .kick{margin-bottom:8px!important}
+  .h1a{font-size:34px!important;color:var(--accent2)!important}
+  .lede{display:block!important;font-size:16.5px!important;line-height:1.5;margin:10px 0 0!important;background:none!important;padding:0!important;max-width:none;color:var(--ink)}
+  .who3{display:grid;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+  .who3 li{display:flex;align-items:center;gap:10px}
+  .who3 img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+  .who3 span{display:flex;flex-direction:column;font-size:14px;color:var(--muted);line-height:1.25}
+  .who3 b{font-size:16.5px;color:var(--ink)}
+  .info{margin-top:14px!important}
+  .cd{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px!important;width:100%;margin-top:12px!important}
+  .cu{width:100%}
+  .cb{width:100%!important;height:52px!important}
+  .plan,.plan-cta{display:none!important}
+  #parts .sec-h{margin-bottom:28px}
+}
+@media (max-width:760px){
+  .stage{display:flow-root!important}
+  .hero-copy{margin-top:clamp(235px,30svh,290px)!important}
+  .who3{gap:7px}
+  .who3 img{width:40px;height:40px}
+}
