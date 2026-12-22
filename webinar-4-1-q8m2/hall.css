@@ -346,3 +346,9 @@ main section:not(.hero) .box:not(.formbox)>.f{box-shadow:12px 12px 0 var(--accen
 .cd.done{font:700 20px Rubik,sans-serif;color:var(--accent2)}
 @media (prefers-reduced-motion:reduce){.cb.flip{animation:none}}
 @media (max-width:760px){.cd{width:100%;justify-content:center;margin-top:6px}.cb{width:62px;height:58px}}
+/* the blocks never move; only the digits change, softly */
+.cb.flip{animation:none}
+.cb{overflow:hidden}
+.cb .n{grid-area:1/1;transition:transform .6s cubic-bezier(.25,.8,.25,1),opacity .6s ease}
+.cb .n.in{transform:translateY(55%);opacity:0;transition:none}
+.cb .n.out{transform:translateY(-55%);opacity:0}

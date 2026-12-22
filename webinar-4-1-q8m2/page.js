@@ -14,8 +14,13 @@
   function put(k, v) {
     var n = cells[k]; if (!n) return; v = String(v).padStart(2, '0');
     if (n.textContent === v) return;
-    n.textContent = v;
-    var b = n.parentNode; b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip');
+    var box = n.parentNode;
+    if (!n.textContent || n.textContent === '0' || matchMedia('(prefers-reduced-motion: reduce)').matches) { n.textContent = v; return; }
+    /* the block stays still: the old digits drift up and fade, the new ones rise into place */
+    var nn = document.createElement('i'); nn.className = 'n in'; nn.dataset.k = k; nn.textContent = v;
+    box.appendChild(nn); n.classList.add('out'); cells[k] = nn;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { nn.classList.remove('in'); }); });
+    setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 700);
   }
   function tick() {
     var ms = target - Date.now(); if (!cEl) return;
