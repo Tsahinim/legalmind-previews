@@ -549,3 +549,8 @@ html{scroll-padding-top:90px}
   .who3{gap:7px}
   .who3 img{width:40px;height:40px}
 }
+@media (max-width:760px){
+  .who3 small{font-size:14px;color:var(--muted)}
+  .hero-copy{margin-top:clamp(226px,28.5svh,284px)!important}
+}
+@media (max-width:760px){.hero-copy{margin-top:clamp(240px,30svh,290px)!important}}
