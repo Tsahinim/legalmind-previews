@@ -810,3 +810,6 @@ html{scroll-padding-top:90px}
 }
 @media (min-width:761px){.kick .tag{white-space:nowrap}.kick{flex-wrap:nowrap!important}.kick>span{font-size:clamp(15px,1.05vw,18px)!important;min-width:0;overflow:hidden;text-overflow:ellipsis}}
 .vit-tags img{left:0!important;top:0!important;will-change:translate}
+/* 23.12: less empty space after the closing line of the speakers section */
+#parts{padding-bottom:64px!important}#parts p.sum{margin-bottom:0!important}#agents{padding-top:96px!important}
+@media (max-width:760px){#parts{padding-bottom:44px!important}#agents{padding-top:64px!important}}
