@@ -471,3 +471,15 @@ html{scroll-padding-top:90px}
   .bar .partners{padding:8px 14px;gap:10px}
   .bar .partners img+img{padding-inline-start:10px}
 }
+/* countdown: no line across the digits */
+.cb::after{display:none}
+/* phone sheet, calmer: the facts are plain lines with icons, not four boxes */
+@media (max-width:760px){
+  .facts{display:flex!important;flex-wrap:wrap;gap:6px 18px!important}
+  .facts li,.facts .free{background:none!important;padding:0!important;border-radius:0;font-size:18px!important;color:var(--ink)}
+  .facts .free{color:var(--accent2)!important;font-weight:700}
+  .facts .free svg{stroke:var(--accent2)!important}
+  .facts svg{width:20px;height:20px}
+  .info{margin-top:12px!important}
+  .act{margin-top:14px!important}
+}
