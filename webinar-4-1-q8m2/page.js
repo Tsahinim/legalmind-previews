@@ -69,7 +69,7 @@
   var HOMEM = [[-0.75, 0.12], [0.75, 0.02], [-0.8, 0.5], [0.8, 0.4], [0, 0.72]];
   var OUT = [[-2.6, -1.4], [1.6, -2.2], [-2.8, 1.3], [2.2, 1.6], [-0.4, 2.6]];
   function door() {
-    var w = innerWidth, h = innerHeight, IMG = 2000 / 1125, s = w / h, cx, cy;
+    var gl = document.getElementById('gl'), w = gl.clientWidth || innerWidth, h = gl.clientHeight || innerHeight, IMG = 2000 / 1125, s = w / h, cx, cy;
     if (s > IMG) { cx = 1; cy = IMG / s; } else { cx = s / IMG; cy = 1; }
     var fx = w < 760 ? 0.3 : 0.5, sx = Math.min(1 - cx, Math.max(0, fx - cx / 2)), sy = (1 - cy) * 0.62;
     return { x: (0.272 - sx) / cx * w, y: (1 - (0.46 - sy) / cy) * h, H: 0.6 * h / cy };
@@ -84,7 +84,17 @@
     }
     B = { top: h.getBoundingClientRect().bottom, bot: inf.getBoundingClientRect().top };
   }
-  var D = door(); addEventListener('resize', function () { D = door(); band(); });
+  /* phone: the hall picture fills only the space above the text sheet, so the whole door is in view */
+  var lastFit = -1;
+  function fitHall() {
+    var gl = document.getElementById('gl'), po = document.querySelector('.poster'), hc = document.querySelector('.hero-copy');
+    var hh = innerWidth <= 760 && hc ? Math.round(hc.getBoundingClientRect().top + scrollY + 28) : 0;
+    if (hh === lastFit) return; lastFit = hh;
+    [gl, po].forEach(function (el) { if (el) el.style.height = hh ? hh + 'px' : ''; });
+    window.dispatchEvent(new Event('resize'));
+  }
+  var D = door(); addEventListener('resize', function () { fitHall(); D = door(); band(); });
+  fitHall(); setTimeout(fitHall, 600); if (document.fonts) document.fonts.ready.then(fitHall);
   setTimeout(band, 1200); if (document.fonts) document.fonts.ready.then(band);
   function heroProg() { return 0; }   // the agents stay by the door; nothing is tied to scrolling
   var sp = 0, mx = 0, my = 0;

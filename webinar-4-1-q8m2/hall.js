@@ -71,7 +71,7 @@ const cam = new THREE.Camera();
 
 const IMG = 2000 / 1125;
 function layout() {
-  const w = innerWidth, h = innerHeight;
+  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;   // on a phone the picture box ends where the text begins
   renderer.setSize(w, h, false);
   const s = w / h;
   if (s > IMG) { uni.cover.value.set(1, IMG / s); }      // wide screen: crop top and bottom
