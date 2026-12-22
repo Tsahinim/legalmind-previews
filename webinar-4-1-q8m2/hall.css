@@ -498,3 +498,12 @@ html{scroll-padding-top:90px}
   .facts li:nth-child(4){order:4}
 }
 @media (max-width:760px){#gl,.poster{bottom:auto!important}}
+/* the word "webinar" must be seen in the first second: a solid teal tag at the head of the hero */
+.kick{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px;background:none!important;padding:0!important;box-shadow:none!important}
+.kick .tag{display:inline-block;background:var(--accent2);color:#fff;font:700 clamp(24px,2.1vw,32px)/1 var(--text);padding:10px 18px 11px;border-radius:12px;box-shadow:0 1px 0 #0b6f68,0 2px 0 #0a6660,0 3px 0 #095d58,0 4px 0 #085550,0 10px 16px -8px rgba(11,22,38,.4)}
+.kick span{background:rgba(255,253,249,.88);padding:6px 14px;border-radius:999px;color:var(--ink);font-weight:600}
+@media (max-width:760px){
+  .kick{gap:6px 10px;margin-bottom:10px!important}
+  .kick .tag{font-size:21px;padding:8px 14px 9px}
+  .kick span{background:none;padding:0;font-size:16px;color:var(--accent2)}
+}
