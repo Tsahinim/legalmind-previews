@@ -151,7 +151,7 @@
       x = Math.min(innerWidth - size * 0.6, Math.max(size * 0.6, x));
       var sc = 1 + k * 1.8, rot = Math.sin(t * .6 + i) * 10 + mx * 24;
       el.style.setProperty('--s', size + 'px');
-      el.style.transform = 'translate3d(' + (x - size / 2) + 'px,' + (y - size / 2) + 'px,0) rotateY(' + rot + 'deg) rotateX(' + (my * -20 + 8) + 'deg) scale(' + sc + ')';
+      el.style.transform = 'translate3d(' + (x - size / 2) + 'px,' + (y - size / 2) + 'px,0) scale(' + sc + ')';   // flat: the official marks are shown as they are, never tilted
       el.style.opacity = hideAll ? '0' : String(1 - ease(sp, 0.42 + i * 0.03, 0.62 + i * 0.03));
     });
     var vh = innerHeight;
