@@ -1,6 +1,6 @@
 :root{
   --ink:#14243A; --ink2:#0b1626; --muted:#3d4b5e; --accent:#0F8F86; --accent2:#0a6b64; --cream:#F3ECE1; --cream2:#e6dccb;
-  --mint:#eef8f5; --gold:#b8955a;
+  --mint:#d6ebe4; --gold:#b8955a;
   --display:"Karantina","Rubik",sans-serif; --text:"Rubik",Arial,sans-serif;
   --m:clamp(18px,3vw,48px); --ease:cubic-bezier(.2,.7,.1,1); --d:30px;
 }
@@ -242,7 +242,7 @@ html,body{overflow-x:clip}
 .formbox.rv{transform:translateY(40px)}.formbox>.e{display:none}
 .formbox>.f{border-bottom:10px solid var(--accent2)}
 /* the light of the doorway carries straight into the first section: same white, then the heading rises out of it */
-.parts{background:#f4fcfa}
+.parts{background:var(--mint)}
 .parts .sec-h.rv-t{transform:scale(1.12) translateY(30px);transform-origin:right center;transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
 .parts .sec-h.rv-t.in{transform:none}
 /* desktop hero: the small lines grow so nothing reads as fine print */

@@ -60,7 +60,7 @@ const mat = new THREE.ShaderMaterial({
       vec2 q = (p - vec2(focus.x, 0.47)) * vec2(1.0, 0.55);
       float g = exp(-dot(q, q) * 22.0) * glow;
       col += vec3(0.55, 0.98, 0.92) * g * 0.9;
-      col = mix(col, vec3(0.906, 0.973, 0.956), smoothstep(0.72, 0.97, glow));   // ends exactly on the colour of the next section
+      col = mix(col, vec3(0.839, 0.922, 0.894), smoothstep(0.72, 0.97, glow));   // ends exactly on the colour of the next section
       gl_FragColor = vec4(col, 1.0);
       #include <colorspace_fragment>
     }`
