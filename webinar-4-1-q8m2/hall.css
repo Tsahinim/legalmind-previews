@@ -320,3 +320,13 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.tg b{animation:none}.tg .t0{opacity:0}.tg .t1{opacity:1}}
 .setpic:not(.go) .tg b,.setpic:not(.go) .p-ok{animation-play-state:paused}
 @media (max-width:760px){.setpic{padding-bottom:118px}}
+/* every text box below the first screen stands straight: no lean, no swing, no tilt; depth comes from a solid block behind it */
+main section:not(.hero) .box,main section:not(.hero) .box.rv.in{transform:none!important}
+main section:not(.hero) .box.rv{opacity:0;transform:translateY(36px)!important;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+main section:not(.hero) .box.rv.in{opacity:1}
+main section:not(.hero) .box>.e{display:none}
+main section:not(.hero) .box:not(.formbox)>.f{box-shadow:12px 12px 0 var(--accent2)}
+@media (max-width:760px){main section:not(.hero) .box:not(.formbox)>.f{box-shadow:8px 8px 0 var(--accent2)}}
+.panel{transform:none;animation:pfloat2 7s ease-in-out infinite}
+@keyframes pfloat2{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}

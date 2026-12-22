@@ -40,7 +40,7 @@
   rv.forEach(function (el) { io.observe(el); }); rt.forEach(function (el) { io.observe(el); });
 
   /* boxes lean toward the pointer */
-  if (fine && !reduce) document.querySelectorAll('main section:not(.hero) .box:not(.formbox)').forEach(function (b) {
+  if (fine && !reduce) document.querySelectorAll('.no-tilt-anywhere').forEach(function (b) {
     var rx0 = getComputedStyle(b).getPropertyValue('--rx'), ry0 = getComputedStyle(b).getPropertyValue('--ry');
     b.addEventListener('pointermove', function (e) {
       var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -84,7 +84,7 @@
   /* agent cubes turn with scroll and keep a slow spin */
   var cubes = [].slice.call(document.querySelectorAll('.cube'));
   var pics = [].slice.call(document.querySelectorAll('.room-pic video'));
-  var boxes = [].slice.call(document.querySelectorAll('main section:not(.hero) .box:not(.formbox)'));
+  var boxes = [];
   var seals = [].slice.call(document.querySelectorAll('.seal video'));
   var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target;
     if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
