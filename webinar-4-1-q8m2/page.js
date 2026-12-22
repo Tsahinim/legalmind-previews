@@ -182,3 +182,13 @@
     es.forEach(function (e) { if (e.isIntersecting) { sp.classList.add('go'); o.disconnect(); } });
   }, { threshold: 0.45 }).observe(sp);
 })();
+
+/* FAQ: one answer open at a time (also for browsers without <details name>) */
+(function () {
+  var ds = [].slice.call(document.querySelectorAll('.faq details'));
+  ds.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) ds.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+})();
