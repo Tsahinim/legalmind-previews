@@ -692,3 +692,18 @@ html{scroll-padding-top:90px}
   #h1 .h1b{margin-top:1px!important}
 }
 @media (max-width:760px){.kick{margin-bottom:8px!important}}
+/* desktop: the speakers are the people people come for, so their faces get the room the countdown had */
+@media (min-width:761px){
+  #count{display:none!important}
+  .act{justify-content:center!important}
+  .act .key{min-width:min(420px,100%)}
+  .hero-copy .who3{padding:16px 12px 14px!important;gap:14px!important}
+  .who3 img{width:124px!important;height:124px!important;margin-bottom:8px!important;box-shadow:0 0 0 4px #fff,0 10px 22px -10px rgba(11,22,38,.45)!important}
+  .who3 em{font-size:16px!important}
+  .who3 b{font-size:18px!important}
+  .who3 small{font-size:15px!important}
+}
+@media (min-width:761px) and (max-height:860px){
+  .who3 img{width:100px!important;height:100px!important;margin-bottom:6px!important}
+  .who3 b{font-size:16.5px!important}
+}
