@@ -65,9 +65,9 @@
 
   /* the five agents: hovering in front of the doorway, then flying out of it as the door opens */
   var hero = document.querySelector('.hero'), tiles = [].slice.call(document.querySelectorAll('.swarm img'));
-  var HOME = [[-0.95, -0.15], [0.95, -0.32], [-1.05, 0.38], [1.0, 0.22], [0.05, 0.62]];   // around the door, in door-heights
-  var HOMEM = [[-0.75, 0.12], [0.75, 0.02], [-0.8, 0.5], [0.8, 0.4], [0, 0.72]];
-  var OUT = [[-2.6, -1.4], [1.6, -2.2], [-2.8, 1.3], [2.2, 1.6], [-0.4, 2.6]];
+  var HOME = [[-0.95, -0.2], [0.95, -0.35], [-1.1, 0.3], [1.05, 0.12], [-0.85, 0.78], [0.95, 0.6], [-0.25, 0.85], [0.35, 0.95]];   // around the door, in door-heights
+  var HOMEM = [[-1, -0.05], [1, 0.0], [-1, 0.33], [1, 0.38], [-1, 0.72], [1, 0.75], [-0.5, 0.76], [0.5, 0.72]];
+  var OUT = [[-2.6, -1.4], [1.6, -2.2], [-2.8, 1.3], [2.2, 1.6], [-0.4, 2.6], [2.6, -0.4], [-1.8, 2.2], [1.2, 2.4]];
   function door() {
     var gl = document.getElementById('gl'), w = gl.clientWidth || innerWidth, h = gl.clientHeight || innerHeight, IMG = 2000 / 1125, s = w / h, cx, cy;
     if (s > IMG) { cx = 1; cy = IMG / s; } else { cx = s / IMG; cy = 1; }
@@ -121,7 +121,7 @@
   function frame(now) {
     var t = now / 1000;
     sp += (heroProg() - sp) * 0.12;
-    var small = innerWidth < 760, size = small ? Math.max(30, Math.min(40, (B.bot - B.top) / 3.6)) : 64;
+    var small = innerWidth < 760, size = small ? Math.max(28, Math.min(36, (B.bot - B.top) / 3.8)) : 64;
     var hideAll = small && B.bot - B.top < 80;
     var P = [];
     tiles.forEach(function (el, i) {
@@ -131,7 +131,7 @@
       if (small) {   // on a phone the agents live only in the free band between the headline and the date box
         var lo = B.top + size * 0.65, hi = B.bot - size * 0.65, f = (H0[1] + 0.1) / 0.85;
         hy = (hi > lo ? lo + (hi - lo) * f : (lo + hi) / 2) - D.y;
-        hx = (H0[0] < 0 ? -1 : H0[0] > 0 ? 1 : 0) * (innerWidth / 2 - size * 0.8) + (innerWidth / 2 - D.x);
+        hx = H0[0] * (innerWidth / 2 - size * 0.8) + (innerWidth / 2 - D.x);
       }
       var ox = OUT[i][0] * D.H * 0.6, oy = OUT[i][1] * D.H * 0.45;
       var bob = reduce ? 0 : Math.sin(t * 1.1 + i * 1.7) * 7;
