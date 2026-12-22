@@ -638,3 +638,7 @@ html{scroll-padding-top:90px}
   .who3 img{width:60px!important;height:60px!important}
   .lede{font-size:16.5px!important}
 }
+@media (max-width:760px){
+  .lede{font-size:17.5px!important;line-height:1.45!important}
+  .hero-copy{margin-top:clamp(206px,25.5svh,270px)!important}
+}
