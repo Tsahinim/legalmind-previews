@@ -591,3 +591,18 @@ html{scroll-padding-top:90px}
   .who3,.info>.f{background:#fffdf9!important;box-shadow:0 2px 0 #e2ddd2!important}
   .who3 li+li{border-top-color:#ece6da!important}
 }
+/* phone: the three speakers as real faces, side by side, same size */
+@media (max-width:760px){
+  .who3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important;padding:12px 8px!important}
+  .who3 li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:0!important;border:0!important}
+  .who3 img{width:84px!important;height:84px!important;border-radius:50%;object-fit:cover;margin-bottom:4px;box-shadow:0 0 0 3px #fff,0 4px 10px -4px rgba(11,22,38,.35)}
+  .who3 em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--accent2);line-height:1.2}
+  .who3 b{font-size:14.5px!important;color:var(--ink);line-height:1.2}
+  .who3 small{font-size:12.5px!important;color:var(--muted);line-height:1.2}
+}
+@media (max-width:760px){
+  .who3{padding:9px 6px!important}
+  .who3 img{width:76px!important;height:76px!important;margin-bottom:3px}
+  .who3 b{font-size:14px!important}
+}
+.who3 bdi{white-space:nowrap}
