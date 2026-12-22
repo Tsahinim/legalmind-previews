@@ -667,3 +667,12 @@ html{scroll-padding-top:90px}
   .kick .zf{display:inline-block;font-style:normal;font-weight:700;font-size:17px;color:var(--accent2);background:#dbf3e5;border:2px solid var(--accent2);border-radius:999px;padding:5px 12px;line-height:1.1}
   .facts li:nth-child(3),.facts li:nth-child(4){display:none!important}
 }
+/* phone: one box "וובינר מקצועי · בזום · ללא עלות", centered, with the headline centered under it */
+@media (max-width:760px){
+  .kick{display:flex!important;justify-content:center;margin-inline:auto!important}
+  .kick .tag{display:inline-flex;align-items:center;gap:8px;font-size:19px!important;padding:9px 16px 10px!important;border-radius:12px}
+  .kick .zf{display:none!important}
+  .kick .tag::after{content:"· בזום · ללא עלות";font-weight:500;opacity:.95}
+  #h1{text-align:center!important}
+  #h1 .h1a,#h1 .h1b{display:block;text-align:center!important}
+}
