@@ -517,3 +517,8 @@ html{scroll-padding-top:90px}
   .facts li{justify-content:center;padding:9px 8px;font-size:clamp(16px,1.25vw,19px)!important;white-space:nowrap}
   .act{justify-content:space-between}
 }
+/* desktop: the first headline line is bigger and stands off the marble */
+@media (min-width:761px){
+  .h1a{font-size:clamp(50px,4.6vw,76px)!important;color:var(--accent2)!important;
+    text-shadow:0 0 3px #fffdf9,0 0 10px rgba(255,253,249,.95),0 0 26px rgba(255,253,249,.8)}
+}
