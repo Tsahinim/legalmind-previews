@@ -507,3 +507,13 @@ html{scroll-padding-top:90px}
   .kick .tag{font-size:21px;padding:8px 14px 9px}
   .kick span{background:none;padding:0;font-size:16px;color:var(--accent2)}
 }
+/* desktop hero: every block runs the same width, one tidy column */
+@media (min-width:761px){
+  .hero-copy>.kick,.hero-copy>.lede,.hero-copy>.info{width:100%!important;max-width:none!important;margin-inline:0!important;box-sizing:border-box}
+  .kick{flex-wrap:nowrap}
+  .kick span{flex:1;text-align:center;padding:10px 14px;border-radius:12px}
+  .lede{display:block}
+  .facts{display:grid!important;grid-template-columns:1.25fr 1.1fr .7fr .85fr;gap:8px}
+  .facts li{justify-content:center;padding:9px 8px;font-size:clamp(16px,1.25vw,19px)!important;white-space:nowrap}
+  .act{justify-content:space-between}
+}
