@@ -676,11 +676,13 @@ html{scroll-padding-top:90px}
   #h1{text-align:center!important}
   #h1 .h1a,#h1 .h1b{display:block;text-align:center!important}
 }
-/* the "save my seat" key presses itself now and then: it sinks onto its 3D edge and springs back */
+/* the "save my seat" key is a real key: a turquoise 3D edge under it; every two seconds it is pressed down into the edge and springs back */
 @keyframes keyPress{
-  0%,62%,80%,100%{translate:0 0;box-shadow:0 5px 0 #0a3a34,0 10px 14px -8px rgba(11,22,38,.4)}
-  68%,72%{translate:0 4px;box-shadow:0 1px 0 #0a3a34,0 3px 6px -4px rgba(11,22,38,.35)}
+  0%,55%,100%{translate:0 0;box-shadow:0 7px 0 #1fa89e,0 12px 16px -6px rgba(11,22,38,.45)}
+  66%,74%{translate:0 6px;box-shadow:0 1px 0 #1fa89e,0 3px 5px -3px rgba(11,22,38,.35)}
+  84%{translate:0 -2px;box-shadow:0 9px 0 #1fa89e,0 15px 18px -6px rgba(11,22,38,.42)}
+  92%{translate:0 0;box-shadow:0 7px 0 #1fa89e,0 12px 16px -6px rgba(11,22,38,.45)}
 }
-.act .key{animation:keyPress 2.8s ease-in-out infinite}
-.act .key:hover,.act .key:active{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.act .key{animation:none}}
+.act .key{animation:keyPress 2s ease-in-out infinite;margin-bottom:7px}
+.act .key:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.act .key{animation:none;box-shadow:0 7px 0 #1fa89e}}
