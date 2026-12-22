@@ -147,41 +147,49 @@
 
   /* agent cubes turn with scroll and keep a slow spin */
   var cubes = [].slice.call(document.querySelectorAll('.cube'));
-  /* showcases video: each agent's icon appears above its crystal at the moment that crystal lights up, following the camera's dolly-in */
+  /* showcases video: each agent's icon appears above its crystal at the moment that crystal lights up, following the camera's dolly-in.
+     23.12: the film is a 3x cut of the original 2.5s-10.75s (all five crystals lit in under 3 seconds), it holds on the full row and restarts.
+     Icons are placed from the frame actually on screen (requestVideoFrameCallback) and moved with the translate property (outside the pop-in scale), so they do not tremble. */
   (function () {
     var fig = document.querySelector('.room-pic.vit'); if (!fig) return;
     var v = fig.querySelector('video'), tags = [].slice.call(fig.querySelectorAll('.vit-tags img'));
-    var X0 = [135, 245, 360, 475, 585], LIT = [3.25, 5.25, 6.75, 8.75, 10.25];
+    var X0 = [135, 245, 360, 475, 585], LIT = [3.25, 5.25, 6.75, 8.75, 10.25], T0 = 2.5, SPD = 3;
     var K = [[0, 1], [4, 1.087], [8, 1.26], [12, 1.5], [15.5, 1.83]];
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var geo = null, mt = 0;
     function sc(t) { for (var i = 1; i < K.length; i++) if (t <= K[i][0]) return K[i-1][1] + (K[i][1] - K[i-1][1]) * (t - K[i-1][0]) / (K[i][0] - K[i-1][0]); return K[K.length-1][1]; }
-    function place() {
-      var t = still ? 11 : (v.currentTime || 0), s = still ? 1 : sc(t);
+    function measure() {
       var fr = fig.getBoundingClientRect(), vr = v.getBoundingClientRect();
       var op = getComputedStyle(v).objectPosition.split(' ').map(function (q) { return parseFloat(q) / 100; });
-      var k = Math.max(vr.width / 720, vr.height / 1280), ox = vr.left - fr.left + (vr.width - 720 * k) * op[0], oy = vr.top - fr.top + (vr.height - 1280 * k) * op[1], pad = tags[0].offsetWidth / 2 + 6;
+      var k = Math.max(vr.width / 720, vr.height / 1280);
+      geo = { w: fr.width, k: k, ox: vr.left - fr.left + (vr.width - 720 * k) * op[0], oy: vr.top - fr.top + (vr.height - 1280 * k) * op[1], pad: tags[0].offsetWidth / 2 + 6 };
+    }
+    function place() {
+      if (!geo) measure();
+      var t = still ? 11 : T0 + mt * SPD, s = still ? 1 : sc(t), g = geo;
       tags.forEach(function (el, i) {
-        var x = 360 + (X0[i] - 360) * s, y = 705 - 58 * s;
-        el.style.left = Math.min(fr.width - pad, Math.max(pad, ox + x * k)) + 'px'; el.style.top = (oy + y * k) + 'px';
+        var x = Math.min(g.w - g.pad, Math.max(g.pad, g.ox + (360 + (X0[i] - 360) * s) * g.k)), y = g.oy + (705 - 58 * s) * g.k;
+        el.style.translate = 'calc(' + (Math.round(x * 2) / 2) + 'px - 50%) calc(' + (Math.round(y * 2) / 2) + 'px - 50%)';
         el.classList.toggle('on', still || t >= LIT[i]);
       });
     }
-    /* 23.12: people scroll fast - the film runs 1.7x, loads before it reaches the screen, and once the fifth icon is lit it holds
-       the full row for a moment and starts again, so the slow end of the dolly is never waited for */
-    var RATE = 1.7, END = LIT[LIT.length - 1] + 0.35, HOLD = 1100, holding = false, vis = false;
-    v.defaultPlaybackRate = RATE; v.playbackRate = RATE;
+    var END = (LIT[LIT.length - 1] + 0.4 - T0) / SPD, HOLD = 1200, holding = false, vis = false;
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) v.preload = 'auto'; }, { rootMargin: '600px 0px' }).observe(fig);
-    function loop() {
-      place();
-      if (!still && !holding && v.currentTime >= END) {
+    function tick(now, meta) {
+      mt = meta ? meta.mediaTime : v.currentTime; place();
+      if (!still && !holding && mt >= END) {
         holding = true; v.pause();
-        setTimeout(function () { holding = false; v.currentTime = 0; v.playbackRate = RATE; if (vis) v.play().catch(function () {}); }, HOLD);
+        setTimeout(function () { holding = false; v.currentTime = 0; if (vis) v.play().catch(function () {}); }, HOLD);
         return;
       }
-      if (!v.paused) requestAnimationFrame(loop);
+      if (!v.paused) next();
     }
-    v.addEventListener('play', function () { v.playbackRate = RATE; });
-    v.addEventListener('play', loop); v.addEventListener('seeked', place); v.addEventListener('timeupdate', place); v.addEventListener('loadedmetadata', place); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
+    var rvfc = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
+    function next() { if (rvfc) v.requestVideoFrameCallback(tick); else requestAnimationFrame(function () { tick(); }); }
+    v.addEventListener('play', next);
+    v.addEventListener('seeked', function () { mt = v.currentTime; place(); });
+    v.addEventListener('loadedmetadata', function () { measure(); place(); });
+    addEventListener('resize', function () { measure(); place(); });
     place();
   })();
   var pics = [].slice.call(document.querySelectorAll('.room-pic video'));

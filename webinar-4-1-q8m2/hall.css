@@ -809,3 +809,4 @@ html{scroll-padding-top:90px}
   .kick>span{white-space:nowrap}
 }
 @media (min-width:761px){.kick .tag{white-space:nowrap}.kick{flex-wrap:nowrap!important}.kick>span{font-size:clamp(15px,1.05vw,18px)!important;min-width:0;overflow:hidden;text-overflow:ellipsis}}
+.vit-tags img{left:0!important;top:0!important;will-change:translate}
