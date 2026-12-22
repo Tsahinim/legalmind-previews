@@ -729,3 +729,18 @@ html{scroll-padding-top:90px}
   .h1b{font-size:clamp(42px,3.9vw,56px)!important}
 }
 @media (min-width:761px){#h1,#h1 .h1a,#h1 .h1b{text-align:center!important}#h1 .h1a,#h1 .h1b{display:block}}
+/* desktop: a wider text column, so the explanation can be large and still keep its lines; every box widens together */
+@media (min-width:761px){
+  .hero-copy{width:min(56vw,840px)!important}
+  .lede{font-size:clamp(20px,1.5vw,22px)!important;line-height:1.5!important;padding:12px 20px!important}
+}
+@media (min-width:761px) and (max-height:860px){ .lede{font-size:20px!important;padding:10px 18px!important} }
+@media (min-width:761px) and (max-height:720px){ .lede{font-size:19px!important;line-height:1.42!important} }
+@media (min-width:761px) and (max-height:800px) and (min-height:721px){
+  .who3 img{width:84px!important;height:84px!important}
+  .hero-copy{padding-top:106px!important;padding-bottom:14px!important}
+  .h1b{font-size:clamp(50px,4.6vw,66px)!important}
+}
+@media (min-width:761px) and (max-height:800px) and (min-height:721px){ .who3 img{width:96px!important;height:96px!important} }
+@media (min-width:1600px) and (min-height:940px){ .who3 img{width:144px!important;height:144px!important} }
+@media (min-width:1600px) and (min-height:940px){ .hero-copy{padding-top:122px!important} }
