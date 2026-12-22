@@ -330,3 +330,19 @@ main section:not(.hero) .box:not(.formbox)>.f{box-shadow:12px 12px 0 var(--accen
 .panel{transform:none;animation:pfloat2 7s ease-in-out infinite}
 @keyframes pfloat2{0%,100%{transform:none}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.panel{animation:none}}
+/* countdown: rounded light-green blocks with real depth; each one flips when its number changes */
+.cd{display:flex;gap:clamp(8px,.8vw,12px);direction:rtl;perspective:500px}
+.cu{display:flex;flex-direction:column;align-items:center;gap:7px}
+.cb{position:relative;display:grid;place-items:center;width:clamp(56px,4.6vw,70px);height:clamp(56px,4.6vw,70px);border-radius:16px;
+  background:#e3f5ee;color:var(--ink);transform-style:preserve-3d;transform-origin:50% 0;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.95),inset 0 -4px 0 rgba(15,143,134,.14),
+    0 1px 0 #c3e6da,0 2px 0 #b6e0d2,0 3px 0 #a9d9ca,0 4px 0 #9cd2c1,0 5px 0 #8fcbb9,0 6px 0 #82c3b0,0 7px 0 #74bba7,0 8px 0 #66b39d,
+    0 14px 18px -6px rgba(11,22,38,.35)}
+.cb .n{font:700 clamp(26px,2.3vw,34px)/1 Rubik,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cb::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:rgba(15,143,134,.16);border-radius:2px}
+.cu small{font:600 clamp(14px,1.05vw,16px) Rubik,sans-serif;color:var(--ink2)}
+.cb.flip{animation:cdflip .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes cdflip{0%{transform:rotateX(-88deg)}60%{transform:rotateX(10deg)}100%{transform:rotateX(0)}}
+.cd.done{font:700 20px Rubik,sans-serif;color:var(--accent2)}
+@media (prefers-reduced-motion:reduce){.cb.flip{animation:none}}
+@media (max-width:760px){.cd{width:100%;justify-content:center;margin-top:6px}.cb{width:62px;height:58px}}

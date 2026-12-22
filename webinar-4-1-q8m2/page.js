@@ -8,13 +8,22 @@
 
   /* countdown: Monday 4.1.2027 20:00 Israel = 18:00 UTC */
   var target = Date.UTC(2027, 0, 4, 18, 0, 0), cEl = document.getElementById('count');
+  /* four light-green blocks: days, hours, minutes, seconds; a block flips down when its number changes */
+  var cells = {};
+  if (cEl) [].forEach.call(cEl.querySelectorAll('.n'), function (n) { cells[n.dataset.k] = n; });
+  function put(k, v) {
+    var n = cells[k]; if (!n) return; v = String(v).padStart(2, '0');
+    if (n.textContent === v) return;
+    n.textContent = v;
+    var b = n.parentNode; b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip');
+  }
   function tick() {
     var ms = target - Date.now(); if (!cEl) return;
-    if (ms <= 0) { cEl.textContent = 'הוובינר מתחיל עכשיו'; return; }
-    var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-    cEl.textContent = 'עוד ' + d + ' ימים, ' + h + ' שעות ו-' + m + ' דקות';
+    if (ms <= 0) { cEl.textContent = 'הוובינר מתחיל עכשיו'; cEl.classList.add('done'); return; }
+    put('d', Math.floor(ms / 864e5)); put('h', Math.floor(ms / 36e5) % 24);
+    put('m', Math.floor(ms / 6e4) % 60); put('s', Math.floor(ms / 1e3) % 60);
   }
-  tick(); setInterval(tick, 30000);
+  tick(); setInterval(tick, 1000);
 
   /* boxes get their two solid edges */
   document.querySelectorAll('.box').forEach(function (b) {

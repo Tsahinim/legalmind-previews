@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hall_closed.webp">
-<link rel="stylesheet" href="hall.css?v=20">
+<link rel="stylesheet" href="hall.css?v=21">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body dir="rtl">
@@ -46,7 +46,12 @@
             <p class="where">בזום · <b>ללא עלות</b> · הרישום טעון אישור</p>
             <div class="act">
               <a class="key" href="#register"><span>שמרו לי מקום</span></a>
-              <span class="count" id="count"></span>
+              <div class="cd" id="count" role="timer" aria-label="הזמן שנותר עד הוובינר">
+                <span class="cu"><b class="cb"><i class="n" data-k="d">0</i></b><small>ימים</small></span>
+                <span class="cu"><b class="cb"><i class="n" data-k="h">0</i></b><small>שעות</small></span>
+                <span class="cu"><b class="cb"><i class="n" data-k="m">0</i></b><small>דקות</small></span>
+                <span class="cu"><b class="cb"><i class="n" data-k="s">0</i></b><small>שניות</small></span>
+              </div>
             </div>
           </div>
         </div>
@@ -235,7 +240,7 @@
   <p class="small">הצהרת נגישות: הדף נבנה לפי תקן ישראלי 5568 והנחיות WCAG 2.1 ברמה AA. נתקלתם בקושי? <span id="a11y-mail">[כתובת לפניות נגישות, באישור השותפים]</span> ונסייע בהרשמה בדרך חלופית.</p>
 </footer>
 
-<script type="module" src="hall.js?v=20"></script>
-<script src="page.js?v=20" defer></script>
+<script type="module" src="hall.js?v=21"></script>
+<script src="page.js?v=21" defer></script>
 </body>
 </html>
