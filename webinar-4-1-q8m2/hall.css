@@ -728,3 +728,4 @@ html{scroll-padding-top:90px}
   .who3 img{width:68px!important;height:68px!important}
   .h1b{font-size:clamp(42px,3.9vw,56px)!important}
 }
+@media (min-width:761px){#h1,#h1 .h1a,#h1 .h1b{text-align:center!important}#h1 .h1a,#h1 .h1b{display:block}}
