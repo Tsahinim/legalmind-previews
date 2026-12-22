@@ -1,0 +1,175 @@
+// Everything on the page except the hall itself: countdown, the five agents leaving the door,
+// the 3D boxes (edges, entrance, tilt), the agent cubes, the room pictures, and the form.
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var clamp = function (v, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a || 0, v)); };
+  var ease = function (p, a, b) { var t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+  /* countdown: Monday 4.1.2027 20:00 Israel = 18:00 UTC */
+  var target = Date.UTC(2027, 0, 4, 18, 0, 0), cEl = document.getElementById('count');
+  function tick() {
+    var ms = target - Date.now(); if (!cEl) return;
+    if (ms <= 0) { cEl.textContent = 'הוובינר מתחיל עכשיו'; return; }
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    cEl.textContent = 'עוד ' + d + ' ימים, ' + h + ' שעות ו-' + m + ' דקות';
+  }
+  tick(); setInterval(tick, 30000);
+
+  /* boxes get their two solid edges */
+  document.querySelectorAll('.box').forEach(function (b) {
+    var e1 = document.createElement('i'); e1.className = 'e eb';
+    var e2 = document.createElement('i'); e2.className = 'e es';
+    b.appendChild(e1); b.appendChild(e2);
+  });
+
+  /* entrances: boxes swing up into place, the rest rises */
+  var rv = document.querySelectorAll('main section:not(.hero) .box, .cubes li');
+  var rt = document.querySelectorAll('.sec-h, .sum, .ag-note, .room-pic, .reg-side>*, details, .foot>*');
+  rv.forEach(function (el) { el.classList.add('rv'); });
+  rt.forEach(function (el) { el.classList.add('rv-t'); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var sib = Array.prototype.indexOf.call(e.target.parentNode.children, e.target);
+      e.target.style.transitionDelay = (Math.min(sib, 4) * 0.08) + 's';
+      e.target.classList.add('in'); io.unobserve(e.target);
+      setTimeout(function () { e.target.style.transitionDelay = ''; }, 1400);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  rv.forEach(function (el) { io.observe(el); }); rt.forEach(function (el) { io.observe(el); });
+
+  /* boxes lean toward the pointer */
+  if (fine && !reduce) document.querySelectorAll('main section:not(.hero) .box:not(.formbox)').forEach(function (b) {
+    var rx0 = getComputedStyle(b).getPropertyValue('--rx'), ry0 = getComputedStyle(b).getPropertyValue('--ry');
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      b.style.setProperty('--ry', (x * 14) + 'deg'); b.style.setProperty('--rx', (-y * 10) + 'deg'); b.style.setProperty('--tz', '30px');
+    });
+    b.addEventListener('pointerleave', function () { b.style.setProperty('--rx', rx0); b.style.setProperty('--ry', ry0); b.style.setProperty('--tz', '0px'); });
+  });
+
+  /* the five agents: hovering in front of the doorway, then flying out of it as the door opens */
+  var hero = document.querySelector('.hero'), tiles = [].slice.call(document.querySelectorAll('.swarm img'));
+  var HOME = [[-0.95, -0.15], [0.95, -0.32], [-1.05, 0.38], [1.0, 0.22], [0.05, 0.62]];   // around the door, in door-heights
+  var HOMEM = [[-0.75, 0.12], [0.75, 0.02], [-0.8, 0.5], [0.8, 0.4], [0, 0.72]];
+  var OUT = [[-2.6, -1.4], [1.6, -2.2], [-2.8, 1.3], [2.2, 1.6], [-0.4, 2.6]];
+  function door() {
+    var w = innerWidth, h = innerHeight, IMG = 2000 / 1125, s = w / h, cx, cy;
+    if (s > IMG) { cx = 1; cy = IMG / s; } else { cx = s / IMG; cy = 1; }
+    var fx = w < 760 ? 0.3 : 0.5, sx = Math.min(1 - cx, Math.max(0, fx - cx / 2)), sy = (1 - cy) * 0.62;
+    return { x: (0.272 - sx) / cx * w, y: (1 - (0.46 - sy) / cy) * h, H: 0.6 * h / cy };
+  }
+  var B = { top: 0, bot: innerHeight };
+  function band() {
+    var h = document.querySelector('.hero-copy h1'), inf = document.querySelector('.hero-copy .info');
+    if (!h || !inf) return;
+    B = { top: h.getBoundingClientRect().bottom, bot: inf.getBoundingClientRect().top };
+  }
+  var D = door(); addEventListener('resize', function () { D = door(); band(); });
+  setTimeout(band, 1200); if (document.fonts) document.fonts.ready.then(band);
+  function heroProg() { return 0; }   // the agents stay by the door; nothing is tied to scrolling
+  var sp = 0, mx = 0, my = 0;
+  addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+
+  /* the phone's registration key: on after the first screen, off at the form */
+  var dock = document.querySelector('.dock'), reg = document.getElementById('register');
+  function dockTick() {
+    if (!dock) return;
+    var r = reg.getBoundingClientRect(), on = scrollY > innerHeight * 0.35 && !(r.top < innerHeight && r.bottom > 0);
+    dock.classList.toggle('on', on);
+  }
+  addEventListener('scroll', dockTick, { passive: true });
+
+  /* agent cubes turn with scroll and keep a slow spin */
+  var cubes = [].slice.call(document.querySelectorAll('.cube'));
+  var pics = [].slice.call(document.querySelectorAll('.room-pic video'));
+  var boxes = [].slice.call(document.querySelectorAll('main section:not(.hero) .box:not(.formbox)'));
+  var seals = [].slice.call(document.querySelectorAll('.seal video'));
+  var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target;
+    if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
+  pics.concat(seals).forEach(function (v) { vio.observe(v); });
+
+  function frame(now) {
+    var t = now / 1000;
+    sp += (heroProg() - sp) * 0.12;
+    var small = innerWidth < 760, size = small ? Math.max(34, Math.min(48, (B.bot - B.top) / 3.2)) : 64;
+    var hideAll = small && B.bot - B.top < 80;
+    tiles.forEach(function (el, i) {
+      var k = reduce ? 0 : ease(sp, 0.08 + i * 0.03, 0.55 + i * 0.03);
+      var H0 = small ? HOMEM[i] : HOME[i];
+      var hx = H0[0] * D.H * (small ? 0.42 : 0.36), hy = H0[1] * D.H * 0.5;
+      if (small) {   // on a phone the agents live only in the free band between the headline and the date box
+        var lo = B.top + size * 0.65, hi = B.bot - size * 0.65, f = (H0[1] + 0.1) / 0.85;
+        hy = (hi > lo ? lo + (hi - lo) * f : (lo + hi) / 2) - D.y;
+        hx = (H0[0] < 0 ? -1 : H0[0] > 0 ? 1 : 0) * (innerWidth / 2 - size * 0.8) + (innerWidth / 2 - D.x);
+      }
+      var ox = OUT[i][0] * D.H * 0.6, oy = OUT[i][1] * D.H * 0.45;
+      var bob = reduce ? 0 : Math.sin(t * 1.1 + i * 1.7) * 7;
+      var x = D.x + hx + (ox - hx) * k - mx * 18 * (1 + i * .2), y = D.y + hy + (oy - hy) * k + bob - my * 12;
+      if (k < 0.05) x = Math.min(innerWidth - size * 0.6, Math.max(size * 0.6, x));
+      var sc = 1 + k * 1.8, rot = Math.sin(t * .6 + i) * 10 + mx * 24;
+      el.style.setProperty('--s', size + 'px');
+      el.style.transform = 'translate3d(' + (x - size / 2) + 'px,' + (y - size / 2) + 'px,0) rotateY(' + rot + 'deg) rotateX(' + (my * -20 + 8) + 'deg) scale(' + sc + ')';
+      el.style.opacity = hideAll ? '0' : String(1 - ease(sp, 0.42 + i * 0.03, 0.62 + i * 0.03));
+    });
+    var vh = innerHeight;
+    cubes.forEach(function (c, i) {
+      var r = c.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      var a = reduce ? 20 : ((r.top / vh) * 140 + t * 14 + i * 30);
+      c.style.setProperty('--a', a + 'deg');
+      c.style.transform = 'rotateX(-14deg) rotateY(' + a + 'deg) translateY(' + (reduce ? 0 : Math.sin(t * 1.2 + i) * 8) + 'px)';
+    });
+    pics.forEach(function (p) {
+      var r = p.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      p.style.setProperty('--py', (reduce ? -8 : (-16 + (r.top / vh) * 10)) + '%');
+    });
+    // every box swings a little as it travels through the screen, so the page keeps its depth while scrolling
+    if (!reduce) boxes.forEach(function (b) {
+      if (!b.classList.contains('in')) return;
+      var r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      var c = ((r.top + r.height / 2) / vh - 0.5);   // -0.5 top .. 0.5 bottom
+      b.style.setProperty('--sx', (c * 14).toFixed(2) + 'deg');
+      b.style.setProperty('--sy', (c * -6).toFixed(2) + 'deg');
+      if (!b._st) { b._st = 1; setTimeout(function () { b.classList.add('settled'); }, 1300); }
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  requestAnimationFrame(function () { document.documentElement.classList.add('ready'); });
+
+  /* ---------- the form ---------- */
+  var ENDPOINT = ''; // Tal's Apps Script doPost URL goes here
+  var q = new URLSearchParams(location.search), src = q.get('src') || '';
+  var form = document.getElementById('form'), msg = document.getElementById('msg');
+  if (src) document.body.classList.add('is-src');
+  var KEY = 'webinar-form';
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) Object.keys(saved).forEach(function (k) {
+    var f = form.elements[k]; if (!f) return; if (f.type === 'checkbox') f.checked = saved[k]; else f.value = saved[k]; }); } catch (e) {}
+  function data() { var o = {}; [].forEach.call(form.elements, function (f) { if (!f.name) return; o[f.name] = f.type === 'checkbox' ? f.checked : f.value.trim(); }); return o; }
+  form.addEventListener('input', function () { try { localStorage.setItem(KEY, JSON.stringify(data())); } catch (e) {} });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); msg.className = 'msg'; msg.textContent = '';
+    var d = data(), need = ['name', 'email', 'company', 'role'];
+    if (!src) need.push('community');
+    var bad = need.filter(function (k) { return !d[k]; });
+    if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) bad.push('email');
+    if (!d.consent) bad.push('consent');
+    if (bad.length) { msg.className = 'msg err'; msg.textContent = 'חסרים פרטים חובה. השדות המסומנים בכוכבית חייבים להיות מלאים.'; form.elements[bad[0]].focus(); return; }
+    if (d.website) return;
+    d.src = src || 'direct';
+    var btn = form.querySelector('button span'), old = btn.textContent;
+    if (!ENDPOINT) { msg.className = 'msg err'; msg.textContent = 'הטופס עדיין לא חובר למערכת הרישום. הפרטים שמילאתם נשמרו בדף, נסו שוב מאוחר יותר.'; return; }
+    btn.textContent = 'שולחים...';
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || r.ok !== true) throw 0;
+        localStorage.removeItem(KEY); form.reset();
+        msg.className = 'msg ok';
+        msg.textContent = 'תודה, קיבלנו את בקשת ההרשמה. אחרי האישור נשלח אליכם מייל עם הקישור לזום. לא קיבלתם? כדאי לבדוק גם בתיקיית הספאם.';
+      })
+      .catch(function () { msg.className = 'msg err'; msg.textContent = 'לא הצלחנו לשלוח את הבקשה. הפרטים שמילאתם נשמרו, בדקו אותם ונסו שוב.'; })
+      .then(function () { btn.textContent = old; });
+  });
+})();
