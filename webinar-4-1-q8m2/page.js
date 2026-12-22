@@ -121,7 +121,7 @@
   function frame(now) {
     var t = now / 1000;
     sp += (heroProg() - sp) * 0.12;
-    var small = innerWidth < 760, size = small ? Math.max(34, Math.min(48, (B.bot - B.top) / 3.2)) : 64;
+    var small = innerWidth < 760, size = small ? Math.max(30, Math.min(40, (B.bot - B.top) / 3.6)) : 64;
     var hideAll = small && B.bot - B.top < 80;
     var P = [];
     tiles.forEach(function (el, i) {
