@@ -587,3 +587,7 @@ html{scroll-padding-top:90px}
   .who3,.info>.f{background:#dbf3e5!important;box-shadow:0 2px 0 #b9e3cb!important}
   .who3 li+li{border-top-color:#bfe5cf!important}
 }
+@media (max-width:760px){
+  .who3,.info>.f{background:#fffdf9!important;box-shadow:0 2px 0 #e2ddd2!important}
+  .who3 li+li{border-top-color:#ece6da!important}
+}
