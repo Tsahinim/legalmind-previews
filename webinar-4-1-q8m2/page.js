@@ -128,6 +128,29 @@
 
   /* agent cubes turn with scroll and keep a slow spin */
   var cubes = [].slice.call(document.querySelectorAll('.cube'));
+  /* showcases video: each agent's icon appears above its crystal at the moment that crystal lights up, following the camera's dolly-in */
+  (function () {
+    var fig = document.querySelector('.room-pic.vit'); if (!fig) return;
+    var v = fig.querySelector('video'), tags = [].slice.call(fig.querySelectorAll('.vit-tags img'));
+    var X0 = [135, 245, 360, 475, 585], LIT = [3.25, 5.25, 6.75, 8.75, 10.25];
+    var K = [[0, 1], [4, 1.087], [8, 1.26], [12, 1.5], [15.5, 1.83]];
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function sc(t) { for (var i = 1; i < K.length; i++) if (t <= K[i][0]) return K[i-1][1] + (K[i][1] - K[i-1][1]) * (t - K[i-1][0]) / (K[i][0] - K[i-1][0]); return K[K.length-1][1]; }
+    function place() {
+      var t = still ? 11 : (v.currentTime || 0), s = still ? 1 : sc(t);
+      var fr = fig.getBoundingClientRect(), vr = v.getBoundingClientRect();
+      var op = getComputedStyle(v).objectPosition.split(' ').map(function (q) { return parseFloat(q) / 100; });
+      var k = Math.max(vr.width / 720, vr.height / 1280), ox = vr.left - fr.left + (vr.width - 720 * k) * op[0], oy = vr.top - fr.top + (vr.height - 1280 * k) * op[1], pad = tags[0].offsetWidth / 2 + 6;
+      tags.forEach(function (el, i) {
+        var x = 360 + (X0[i] - 360) * s, y = 705 - 58 * s;
+        el.style.left = Math.min(fr.width - pad, Math.max(pad, ox + x * k)) + 'px'; el.style.top = (oy + y * k) + 'px';
+        el.classList.toggle('on', still || t >= LIT[i]);
+      });
+    }
+    function loop() { place(); if (!v.paused) requestAnimationFrame(loop); }
+    v.addEventListener('play', loop); v.addEventListener('seeked', place); v.addEventListener('timeupdate', place); v.addEventListener('loadedmetadata', place); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
+    place();
+  })();
   var pics = [].slice.call(document.querySelectorAll('.room-pic video'));
   var boxes = [];
   var seals = [].slice.call(document.querySelectorAll('.seal video'));
