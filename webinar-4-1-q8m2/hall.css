@@ -786,3 +786,26 @@ html{scroll-padding-top:90px}
 @media (max-width:760px){.room-pic.vit video{object-position:50% 74%}}
 .who-strip bdi{white-space:nowrap}
 @media (min-width:761px){.vit-tags img{width:38px;height:38px;border-radius:10px}}
+/* desktop: Zoom + free move into the tag, the date and time sit beside the key on one row; that row's height goes to the speakers' faces */
+@media (min-width:761px){
+  .hero-copy{width:min(60vw,920px)!important}
+  .kick .tag::after{content:" · בזום · ללא עלות";font-weight:500;opacity:.95}
+  .hero-copy .facts li:nth-child(3),.hero-copy .facts li:nth-child(4){display:none!important}
+  .hero-copy .info>.f{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:14px!important;flex-wrap:nowrap}
+  .hero-copy .facts{display:flex!important;flex-direction:column!important;gap:8px!important;margin:0!important;flex:none}
+  .hero-copy .act{flex:1;margin:0!important;justify-content:flex-end!important}
+  .hero-copy .act .key{min-width:0!important;width:100%;max-width:400px}
+  .who3 img{width:184px!important;height:184px!important}
+}
+@media (min-width:1600px) and (min-height:940px){ .who3 img{width:204px!important;height:204px!important} }
+@media (min-width:761px) and (max-height:860px){ .who3 img{width:156px!important;height:156px!important} }
+@media (min-width:761px) and (max-height:800px) and (min-height:721px){ .who3 img{width:150px!important;height:150px!important} }
+@media (min-width:761px) and (max-height:720px){ .who3 img{width:116px!important;height:116px!important} }
+/* desktop: slimmer date box */
+@media (min-width:761px){
+  .hero-copy .info>.f{padding:10px 16px!important}
+  .hero-copy .facts{gap:6px!important}
+  .hero-copy .facts li{padding:5px 14px!important;font-size:17px!important}
+  .kick>span{white-space:nowrap}
+}
+@media (min-width:761px){.kick .tag{white-space:nowrap}.kick{flex-wrap:nowrap!important}.kick>span{font-size:clamp(15px,1.05vw,18px)!important;min-width:0;overflow:hidden;text-overflow:ellipsis}}

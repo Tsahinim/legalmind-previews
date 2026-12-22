@@ -101,12 +101,14 @@
     hc.style.zoom = ''; hc.style.paddingTop = '';
     if (innerWidth <= 760) return;
     var P = parseFloat(getComputedStyle(hc).paddingTop) || 0;
-    var top = bar ? bar.getBoundingClientRect().bottom + scrollY + 6 : P;
+    var top = bar ? bar.getBoundingClientRect().bottom + scrollY + 20 : P;
     var end = inf.getBoundingClientRect().bottom + scrollY - hc.getBoundingClientRect().top - scrollY + 22;   // content bottom inside the column, with room for the key's edge
     var room = innerHeight - top, need = end - P;
-    if (need <= room) return;
+    if (need <= room) { var k0 = document.querySelector('.hero-copy .kick'); if (k0) { var d0 = top - scrollY - k0.getBoundingClientRect().top; if (d0 > 0) hc.style.paddingTop = (P + d0) + 'px'; } return; }
     var z = Math.max(0.72, room / need);
     hc.style.zoom = z; hc.style.paddingTop = (top / z) + 'px';
+    var k = document.querySelector('.hero-copy .kick');
+    if (k) { var d = top - scrollY - k.getBoundingClientRect().top; if (d > 0) hc.style.paddingTop = (top / z + d / z) + 'px'; }
   }
   fitCopy(); setTimeout(fitCopy, 700); if (document.fonts) document.fonts.ready.then(fitCopy);
   addEventListener('resize', fitCopy);
