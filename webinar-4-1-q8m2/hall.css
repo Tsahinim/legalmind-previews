@@ -686,3 +686,8 @@ html{scroll-padding-top:90px}
 .act .key{animation:keyPress 2s ease-in-out infinite;margin-bottom:7px}
 .act .key:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.act .key{animation:none;box-shadow:0 7px 0 #1fa89e}}
+/* phone: the same visible gap between the tag, the first line and the second line */
+@media (max-width:760px){
+  .kick{margin-bottom:0!important}
+  #h1 .h1b{margin-top:1px!important}
+}
