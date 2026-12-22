@@ -606,3 +606,35 @@ html{scroll-padding-top:90px}
   .who3 b{font-size:14px!important}
 }
 .who3 bdi{white-space:nowrap}
+/* desktop: the three speakers join the first screen, in the same column, same width as the rest */
+@media (min-width:761px){
+  .hero-copy .who3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;margin:14px 0 0;padding:14px 12px;width:100%;box-sizing:border-box;
+    background:rgba(255,253,249,.94);border-radius:var(--rs);box-shadow:0 2px 0 #e2ddd2}
+  .who3 li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+  .who3 img{width:86px;height:86px;border-radius:50%;object-fit:cover;margin-bottom:6px;box-shadow:0 0 0 3px #fff,0 6px 14px -6px rgba(11,22,38,.4)}
+  .who3 em{font-style:normal;font-weight:700;font-size:15px;color:var(--accent2);line-height:1.2}
+  .who3 b{font-size:16.5px;color:var(--ink);line-height:1.25}
+  .who3 small{font-size:14px;color:var(--muted);line-height:1.2}
+  .lede{font-size:clamp(18px,1.45vw,22px)!important;padding:12px 18px!important}
+  .h1b{font-size:clamp(64px,6.2vw,96px)!important}
+  .hero-copy{padding-top:96px!important;padding-bottom:18px!important}
+  .info{margin-top:14px!important}
+  .plan,.plan-cta{display:none!important}
+}
+@media (min-width:761px){.hero-copy{justify-content:safe center!important}}
+/* shorter laptop screens: tighten so the tag never slips under the logo bar */
+@media (min-width:761px) and (max-height:860px){
+  .who3 img{width:66px!important;height:66px!important;margin-bottom:4px}
+  .hero-copy .who3{padding:10px 10px!important;margin-top:10px!important}
+  .h1b{font-size:clamp(56px,5.4vw,80px)!important}
+  .h1a{font-size:clamp(42px,3.8vw,60px)!important}
+  .lede{font-size:clamp(16.5px,1.3vw,19px)!important;padding:10px 16px!important}
+  .kick .tag{font-size:clamp(20px,1.7vw,26px)!important;padding:8px 14px 9px}
+  .cb{height:56px!important}
+}
+@media (min-width:761px) and (max-height:860px){
+  .hero-copy{padding-top:108px!important;padding-bottom:10px!important}
+  .h1b{font-size:clamp(52px,5vw,72px)!important}
+  .who3 img{width:60px!important;height:60px!important}
+  .lede{font-size:16.5px!important}
+}
