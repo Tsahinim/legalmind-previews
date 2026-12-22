@@ -826,3 +826,8 @@ html{scroll-padding-top:90px}
 .seal.lock .lock-bar i{display:block;height:100%;width:0;background:#c0392b;border-radius:6px;transition:width .4s ease,background .4s}
 .seal.lock.done .lock-bar i{background:#3FE0CC}
 @media (max-width:760px){.seal.lock{aspect-ratio:16/9!important}.seal.lock figcaption{font-size:16px;padding:10px 14px}}
+/* seal must be seen: the line sits under the picture, the picture is centred on the seal */
+.seal.lock{aspect-ratio:auto!important;background:#14243a}
+.seal.lock video{display:block;width:100%;height:auto;aspect-ratio:16/8;object-position:50% 50%!important}
+.seal.lock figcaption{position:static!important;background:#14243a}
+@media (max-width:760px){.seal.lock video{aspect-ratio:16/9}}
