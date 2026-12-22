@@ -655,3 +655,8 @@ html{scroll-padding-top:90px}
   .info>.f{padding:7px 14px 8px!important}
   .act{margin-top:8px!important}
 }
+@media (max-width:760px){
+  #count{display:none!important}
+  .lede{font-size:18.5px!important;line-height:1.42!important}
+}
+@media (max-width:760px){.lede{font-size:18px!important;line-height:1.4!important}}
