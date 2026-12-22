@@ -194,7 +194,7 @@
   })();
   var pics = [].slice.call(document.querySelectorAll('.room-pic video'));
   var boxes = [];
-  var seals = [].slice.call(document.querySelectorAll('.seal video'));
+  var seals = [];
   var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target;
     if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
   pics.concat(seals).forEach(function (v) { vio.observe(v); });
@@ -275,6 +275,36 @@
     var f = form.elements[k]; if (!f) return; if (f.type === 'checkbox') f.checked = saved[k]; else f.value = saved[k]; }); } catch (e) {}
   function data() { var o = {}; [].forEach.call(form.elements, function (f) { if (!f.name) return; o[f.name] = f.type === 'checkbox' ? f.checked : f.value.trim(); }); return o; }
   form.addEventListener('input', function () { try { localStorage.setItem(KEY, JSON.stringify(data())); } catch (e) {} });
+  /* 23.12: the seal is the registration's progress - each required field filled cracks the old red seal further,
+     and when all are filled the turquoise seal locks with its burst of light (about 1 s), then the line says what is left */
+  (function () {
+    var lv = document.querySelector('#lock video'), lt = document.getElementById('lock-t'), lp = document.getElementById('lock-p'), fig = document.getElementById('lock');
+    if (!lv) return;
+    var RED = 0.5, done = false;
+    function state() {
+      var d = data(), need = ['name', 'email', 'company', 'role'];
+      if (!src) need.push('community');
+      var ok = need.filter(function (k) { return k === 'email' ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '') : !!d[k]; }).length + (d.consent ? 1 : 0);
+      return { ok: ok, all: need.length + 1 };
+    }
+    function show() {
+      var s = state(), left = s.all - s.ok;
+      lp.style.width = Math.round(100 * s.ok / s.all) + '%';
+      if (left === 0) {
+        lt.textContent = 'כל הפרטים מלאים והחותם נעול. נשאר ללחוץ על השליחה';
+        fig.classList.add('done');
+        if (!done) { done = true; try { lv.currentTime = RED; lv.play().catch(function () {}); } catch (e) {} }
+      } else {
+        lt.textContent = left === 1 ? 'עוד פרט חובה אחד והחותם ננעל' : 'עוד ' + left + ' פרטי חובה והחותם ננעל';
+        fig.classList.remove('done');
+        if (done) { done = false; }
+        lv.pause(); try { lv.currentTime = RED * s.ok / s.all; } catch (e) {}
+      }
+    }
+    lv.addEventListener('timeupdate', function () { if (done && lv.currentTime >= lv.duration - 0.05) lv.pause(); });
+    form.addEventListener('input', show); form.addEventListener('change', show);
+    lv.addEventListener('loadeddata', show); show();
+  })();
   form.addEventListener('submit', function (e) {
     e.preventDefault(); msg.className = 'msg'; msg.textContent = '';
     var d = data(), need = ['name', 'email', 'company', 'role'];
