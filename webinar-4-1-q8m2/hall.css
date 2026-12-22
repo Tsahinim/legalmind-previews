@@ -352,3 +352,4 @@ main section:not(.hero) .box:not(.formbox)>.f{box-shadow:12px 12px 0 var(--accen
 .cb .n{grid-area:1/1;transition:transform .6s cubic-bezier(.25,.8,.25,1),opacity .6s ease}
 .cb .n.in{transform:translateY(55%);opacity:0;transition:none}
 .cb .n.out{transform:translateY(-55%);opacity:0}
+.cd{direction:ltr}  /* days on the left, seconds on the right, like a clock */
