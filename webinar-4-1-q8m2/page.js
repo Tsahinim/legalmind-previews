@@ -83,6 +83,23 @@
       B = { top: bar.offsetHeight + 6, bot: hc.getBoundingClientRect().top + scrollY - 6 }; return;   // page coordinates, so a load while scrolled does not hide them
     }
     B = { top: h.getBoundingClientRect().bottom, bot: inf.getBoundingClientRect().top };
+    walls();
+  }
+  /* desktop: the white boxes of the text column, in stage coordinates - a mark may touch a box's left edge, never sit on it */
+  var WALLS = [];
+  function walls() {
+    WALLS = [];
+    if (innerWidth < 760) return;
+    var st = document.querySelector('.hero .stage'); if (!st) return; var sr = st.getBoundingClientRect();
+    [].slice.call(document.querySelectorAll('.hero-copy > *, .hero-copy .who3 > li')).forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
+      WALLS.push({ l: r.left - sr.left, t: r.top - sr.top, b: r.bottom - sr.top });
+    });
+  }
+  function wallX(y, half) {   // the leftmost box edge at this height (Infinity when none)
+    var m = Infinity;
+    for (var j = 0; j < WALLS.length; j++) { var w = WALLS[j]; if (y + half > w.t && y - half < w.b && w.l < m) m = w.l; }
+    return m;
   }
   /* phone: the hall picture fills only the space above the text sheet, so the whole door is in view */
   var lastFit = -1;
@@ -111,7 +128,7 @@
     if (k) { var d = top - scrollY - k.getBoundingClientRect().top; if (d > 0) hc.style.paddingTop = (top / z + d / z) + 'px'; }
   }
   fitCopy(); setTimeout(fitCopy, 700); if (document.fonts) document.fonts.ready.then(fitCopy);
-  addEventListener('resize', fitCopy);
+  addEventListener('resize', fitCopy); setTimeout(walls, 1300); addEventListener('load', walls);
   var D = door(); addEventListener('resize', function () { fitHall(); D = door(); band(); });
   fitHall(); setTimeout(fitHall, 600); if (document.fonts) document.fonts.ready.then(fitHall);
   setTimeout(band, 1200); if (document.fonts) document.fonts.ready.then(band);
@@ -149,7 +166,21 @@
         el.classList.toggle('on', still || t >= LIT[i]);
       });
     }
-    function loop() { place(); if (!v.paused) requestAnimationFrame(loop); }
+    /* 23.12: people scroll fast - the film runs 1.7x, loads before it reaches the screen, and once the fifth icon is lit it holds
+       the full row for a moment and starts again, so the slow end of the dolly is never waited for */
+    var RATE = 1.7, END = LIT[LIT.length - 1] + 0.35, HOLD = 1100, holding = false, vis = false;
+    v.defaultPlaybackRate = RATE; v.playbackRate = RATE;
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) v.preload = 'auto'; }, { rootMargin: '600px 0px' }).observe(fig);
+    function loop() {
+      place();
+      if (!still && !holding && v.currentTime >= END) {
+        holding = true; v.pause();
+        setTimeout(function () { holding = false; v.currentTime = 0; v.playbackRate = RATE; if (vis) v.play().catch(function () {}); }, HOLD);
+        return;
+      }
+      if (!v.paused) requestAnimationFrame(loop);
+    }
+    v.addEventListener('play', function () { v.playbackRate = RATE; });
     v.addEventListener('play', loop); v.addEventListener('seeked', place); v.addEventListener('timeupdate', place); v.addEventListener('loadedmetadata', place); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
     place();
   })();
@@ -186,14 +217,16 @@
     });
     // keep the marks apart: two may touch at most, never sit on each other
     var gap = size * 1.12;
-    for (var it = 0; it < 6; it++) for (var a = 0; a < P.length; a++) for (var b2 = a + 1; b2 < P.length; b2++) {
+    for (var it = 0; it < 6; it++) { P.forEach(function (q) { q.x = Math.min(q.x, wallX(q.y, size / 2) - size / 2); });   // the boxes first, then spacing
+    for (var a = 0; a < P.length; a++) for (var b2 = a + 1; b2 < P.length; b2++) {
       var dx = P[b2].x - P[a].x, dy = P[b2].y - P[a].y, d = Math.sqrt(dx * dx + dy * dy) || 0.01;
       if (d < gap) { var push = (gap - d) / 2, ux = dx / d, uy = dy / d;
         P[a].x -= ux * push; P[a].y -= uy * push; P[b2].x += ux * push; P[b2].y += uy * push; }
-    }
+    } }
     tiles.forEach(function (el, i) {
       var x = P[i].x, y = P[i].y, k = P[i].k;
       x = Math.min(innerWidth - size * 0.6, Math.max(size * 0.6, x));
+      x = Math.min(x, wallX(y, size / 2) - size / 2);   // touch the text boxes at most
       var sc = 1 + k * 1.8, rot = Math.sin(t * .6 + i) * 10 + mx * 24;
       el.style.setProperty('--s', size + 'px');
       el.style.transform = 'translate3d(' + (x - size / 2) + 'px,' + (y - size / 2) + 'px,0) scale(' + sc + ')';   // flat: the official marks are shown as they are, never tilted
