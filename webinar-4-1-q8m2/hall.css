@@ -282,3 +282,7 @@ html,body{overflow-x:clip}
 @media (max-width:760px){.hero{height:auto}}
 .stage{position:relative;height:100svh;min-height:600px}
 .cue{display:none}
+/* the parts heading on one line, close under the hero */
+.parts{padding-top:clamp(36px,3.5vw,56px)}
+.parts .sec-h{max-width:none;margin-bottom:clamp(28px,3vw,44px)}
+@media (min-width:761px){.parts .sec-h{white-space:nowrap;font-size:clamp(48px,5vw,88px)}}
