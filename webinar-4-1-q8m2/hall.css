@@ -678,12 +678,10 @@ html{scroll-padding-top:90px}
 }
 /* the "save my seat" key is a real key: a turquoise 3D edge under it; every two seconds it is pressed down into the edge and springs back */
 @keyframes keyPress{
-  0%,55%,100%{translate:0 0;box-shadow:0 7px 0 #1fa89e,0 12px 16px -6px rgba(11,22,38,.45)}
-  66%,74%{translate:0 6px;box-shadow:0 1px 0 #1fa89e,0 3px 5px -3px rgba(11,22,38,.35)}
-  84%{translate:0 -2px;box-shadow:0 9px 0 #1fa89e,0 15px 18px -6px rgba(11,22,38,.42)}
-  92%{translate:0 0;box-shadow:0 7px 0 #1fa89e,0 12px 16px -6px rgba(11,22,38,.45)}
+  0%,100%{translate:0 0;scale:1;box-shadow:0 7px 0 #1fa89e,0 12px 16px -6px rgba(11,22,38,.45),inset 0 0 0 rgba(0,0,0,0)}
+  45%{translate:0 6px;scale:.975;box-shadow:0 1px 0 #1fa89e,0 3px 6px -3px rgba(11,22,38,.3),inset 0 3px 8px rgba(0,0,0,.35)}
 }
-.act .key{animation:keyPress 2s ease-in-out infinite;margin-bottom:7px}
+.act .key{animation:keyPress 2.4s cubic-bezier(.45,0,.55,1) infinite;margin-bottom:7px}
 .act .key:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.act .key{animation:none;box-shadow:0 7px 0 #1fa89e}}
 /* phone: the same visible gap between the tag, the first line and the second line */
