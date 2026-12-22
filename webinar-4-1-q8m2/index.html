@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hall_closed.webp">
-<link rel="stylesheet" href="hall.css?v=11">
+<link rel="stylesheet" href="hall.css?v=17">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body dir="rtl">
@@ -60,7 +60,19 @@
     <h2 id="parts-h" class="sec-h">שלושה חלקים, ואז השאלות שלכם.</h2>
 
     <article class="room">
-      <figure class="room-pic"><video src="assets/v/building.mp4" poster="assets/img/building.webp" muted loop playsinline preload="none" aria-label="דגם של בניין משרדים חצוי, מתוך סרטון הוובינר"></video></figure>
+      <figure class="room-pic setpic">
+        <div class="panel" aria-hidden="true">
+          <p class="p-h">הגדרות הארגון</p>
+          <p class="p-tabs"><span class="on"><bdi>ChatGPT</bdi></span><span><bdi>Claude</bdi></span></p>
+          <ul>
+            <li style="--i:0"><span>שיתוף שיחות</span><i class="tg"><b class="t0">פתוח</b><b class="t1">ננעל ✓</b></i></li>
+            <li style="--i:1"><span>קישורים לשיחות</span><i class="tg"><b class="t0">פתוח</b><b class="t1">ננעל ✓</b></i></li>
+            <li style="--i:2"><span>קישורי <bdi>Artifacts</bdi></span><i class="tg"><b class="t0">פתוח</b><b class="t1">ננעל ✓</b></i></li>
+          </ul>
+          <p class="p-ok">ההגדרות הוקשחו</p>
+        </div>
+        <figcaption>אסף מדגים על המסך איך מקשיחים את ההגדרות ב-<bdi>ChatGPT</bdi> וב-<bdi>Claude</bdi> הארגוניים</figcaption>
+      </figure>
       <div class="box card">
         <div class="f">
           <p class="part">החלק הראשון · הגדרות ארגון</p>
@@ -78,7 +90,7 @@
     </article>
 
     <article class="room flip">
-      <figure class="room-pic"><video src="assets/v/vault.mp4" poster="assets/img/vault.webp" muted loop playsinline preload="none" aria-label="דלת כספת עגולה, מתוך סרטון הוובינר"></video></figure>
+      <figure class="room-pic"><video src="assets/v/envelope.mp4" poster="assets/img/envelope.webp" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><bdi>DPA</bdi>: ההסכם שחותם את הגנת המידע במנוי העסקי</figcaption></figure>
       <div class="box card">
         <div class="f">
           <p class="part">החלק השני · הגנת הפרטיות והשוואת מנויים עסקיים</p>
@@ -96,7 +108,7 @@
     </article>
 
     <article class="room">
-      <figure class="room-pic"><video src="assets/v/vitrines.mp4" poster="assets/img/vitrines.webp" muted loop playsinline preload="none" aria-label="ויטרינות זכוכית, מתוך סרטון הוובינר"></video></figure>
+      <figure class="room-pic"><video src="assets/v/vitrines.mp4" poster="assets/img/vitrines.webp" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption>כל סוכן בוויטרינה משלו: מה הוא יודע ומה מותר לו</figcaption></figure>
       <div class="box card">
         <div class="f">
           <p class="part">החלק השלישי · היכרות עם הסוכנים האישיים</p>
@@ -223,7 +235,7 @@
   <p class="small">הצהרת נגישות: הדף נבנה לפי תקן ישראלי 5568 והנחיות WCAG 2.1 ברמה AA. נתקלתם בקושי? <span id="a11y-mail">[כתובת לפניות נגישות, באישור השותפים]</span> ונסייע בהרשמה בדרך חלופית.</p>
 </footer>
 
-<script type="module" src="hall.js?v=11"></script>
-<script src="page.js?v=11" defer></script>
+<script type="module" src="hall.js?v=17"></script>
+<script src="page.js?v=17" defer></script>
 </body>
 </html>

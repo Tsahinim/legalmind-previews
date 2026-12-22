@@ -173,3 +173,12 @@
       .then(function () { btn.textContent = old; });
   });
 })();
+
+/* the settings panel starts its "to check → set" run only when it is seen */
+(function () {
+  var sp = document.querySelector('.setpic');
+  if (!sp || !('IntersectionObserver' in window)) { if (sp) sp.classList.add('go'); return; }
+  new IntersectionObserver(function (es, o) {
+    es.forEach(function (e) { if (e.isIntersecting) { sp.classList.add('go'); o.disconnect(); } });
+  }, { threshold: 0.45 }).observe(sp);
+})();

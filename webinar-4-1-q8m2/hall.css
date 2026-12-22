@@ -286,3 +286,37 @@ html,body{overflow-x:clip}
 .parts{padding-top:clamp(36px,3.5vw,56px)}
 .parts .sec-h{max-width:none;margin-bottom:clamp(28px,3vw,44px)}
 @media (min-width:761px){.parts .sec-h{white-space:nowrap;font-size:clamp(48px,5vw,88px)}}
+/* each room picture says what it shows */
+.room-pic{position:relative}
+.room-pic figcaption{position:absolute;inset:auto 0 0 0;background:rgba(11,22,38,.86);color:var(--cream);font:600 clamp(17px,1.35vw,20px)/1.4 Rubik,sans-serif;padding:14px 16px}
+/* part one: an admin settings panel whose switches are set one by one (illustration, not a real product screen) */
+.setpic{background:var(--ink);display:flex;align-items:flex-start;justify-content:center;perspective:1200px}
+.panel{width:86%;margin-top:9%;background:var(--cream);padding:22px 20px 18px;transform:rotateX(14deg) rotateY(-10deg);transform-style:preserve-3d;
+  box-shadow:14px 18px 0 var(--accent2);animation:pfloat 7s ease-in-out infinite}
+.p-h{font:700 clamp(26px,2.2vw,34px)/1 var(--display);color:var(--ink);margin:0 0 12px}
+.p-tabs{display:flex;gap:8px;margin:0 0 14px}
+.p-tabs span{font:600 16px Rubik,sans-serif;padding:6px 12px;background:var(--cream2);color:var(--ink)}
+.p-tabs span.on{background:var(--ink);color:var(--cream)}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;font:500 clamp(16px,1.2vw,18px)/1.3 Rubik,sans-serif;color:var(--ink);
+  background:linear-gradient(var(--cream2),var(--cream2)) bottom/100% 2px no-repeat}
+.tg{flex:none;width:46px;height:26px;background:#c9584a;position:relative;animation:tgbg 9s infinite;animation-delay:calc(var(--i)*.55s)}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;animation:tgdot 9s infinite;animation-delay:calc(var(--i)*.55s)}
+.p-ok{margin:14px 0 0;font:700 17px Rubik,sans-serif;color:var(--accent2);opacity:0;animation:pok 9s infinite}
+@keyframes tgbg{0%,12%{background:#c9584a}18%,88%{background:var(--accent2)}96%,100%{background:#c9584a}}
+@keyframes tgdot{0%,12%{transform:translateX(0)}18%,88%{transform:translateX(20px)}96%,100%{transform:translateX(0)}}
+@keyframes pok{0%,40%{opacity:0;transform:translateY(8px)}48%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
+@keyframes pfloat{0%,100%{transform:rotateX(14deg) rotateY(-10deg)}50%{transform:rotateX(10deg) rotateY(-4deg) translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.panel,.tg,.tg::after,.p-ok{animation:none}.tg{background:var(--accent2)}.tg::after{transform:translateX(20px)}.p-ok{opacity:1}}
+@media (max-width:760px){.setpic{aspect-ratio:auto;padding-bottom:84px}.panel{margin-top:22px}}
+/* status chips instead of on/off switches: "to check" becomes "set" */
+.tg{width:auto;min-width:96px;height:30px;background:none;animation:none;display:grid;font-style:normal}
+.tg::after{content:none}
+.tg b{grid-area:1/1;display:flex;align-items:center;justify-content:center;padding:0 10px;font:700 15px Rubik,sans-serif;animation:t0 9s infinite;animation-delay:calc(var(--i)*.55s)}
+.tg .t0{background:#f3d9d4;color:#9b3328}
+.tg .t1{background:var(--accent2);color:#fff;opacity:0;animation-name:t1}
+@keyframes t0{0%,12%{opacity:1}18%,88%{opacity:0}96%,100%{opacity:1}}
+@keyframes t1{0%,12%{opacity:0;transform:scale(.8)}18%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tg b{animation:none}.tg .t0{opacity:0}.tg .t1{opacity:1}}
+.setpic:not(.go) .tg b,.setpic:not(.go) .p-ok{animation-play-state:paused}
+@media (max-width:760px){.setpic{padding-bottom:118px}}
