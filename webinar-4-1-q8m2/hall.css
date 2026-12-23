@@ -831,3 +831,9 @@ html{scroll-padding-top:90px}
 .seal.lock video{display:block;width:100%;height:auto;aspect-ratio:16/8;object-position:50% 50%!important}
 .seal.lock figcaption{position:static!important;background:#14243a}
 @media (max-width:760px){.seal.lock video{aspect-ratio:16/9}}
+/* 23.12: desktop, the date and time must jump out: dark pills, white bold figures, turquoise icons */
+@media (min-width:761px){
+  .hero-copy .facts li{background:#14243a!important;color:#fff!important;font-weight:700!important;font-size:21px!important;padding:7px 18px 7px 16px!important;gap:10px!important;letter-spacing:.01em}
+  .hero-copy .facts li svg{stroke:#3FE0CC!important;width:23px!important;height:23px!important}
+  .hero-copy .facts li bdi{font-size:22px}
+}
