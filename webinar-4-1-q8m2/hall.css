@@ -837,3 +837,12 @@ html{scroll-padding-top:90px}
   .hero-copy .facts li svg{stroke:#3FE0CC!important;width:23px!important;height:23px!important}
   .hero-copy .facts li bdi{font-size:22px}
 }
+/* 23.12: desktop, date and time move up under the headline, big and dark; the bottom box keeps the key and the countdown */
+.when{display:none}
+@media (min-width:761px){
+  .hero-copy .when{display:flex;gap:10px;margin:10px 0 4px;flex-wrap:nowrap}
+  .hero-copy .when span{display:inline-flex;align-items:center;gap:10px;background:#14243a;color:#fff;font:700 clamp(20px,1.55vw,26px)/1.2 var(--text);padding:8px 20px 8px 18px;border-radius:999px;white-space:nowrap}
+  .hero-copy .when svg{width:24px;height:24px;flex:none;fill:none;stroke:#3FE0CC;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hero-copy .info .facts{display:none!important}
+  .hero-copy .act{justify-content:center!important}
+}
