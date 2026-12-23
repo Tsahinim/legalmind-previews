@@ -860,3 +860,5 @@ html{scroll-padding-top:90px}
   .hero-copy .when svg{width:18px;height:18px}
 }
 @media (max-width:350px){.hero-copy .when{flex-wrap:wrap}}
+/* 23.12: desktop, the topic line next to the tag is nearly twice as big */
+@media (min-width:761px){.kick>span{font-size:clamp(20px,1.7vw,28px)!important;font-weight:700!important;line-height:1.2!important}}
