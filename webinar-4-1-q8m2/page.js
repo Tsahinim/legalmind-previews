@@ -349,3 +349,14 @@
     });
   });
 })();
+/* 23.12: the topic line beside the tag is as big as fits on its one line (desktop) */
+(function(){
+  var s=document.querySelector('.kick>span'); if(!s) return;
+  function fit(){
+    if(innerWidth<761){ s.style.removeProperty('font-size'); return; }
+    var f=Math.min(28,Math.max(20,innerWidth*0.017));
+    s.style.setProperty('font-size',f+'px','important');
+    while(s.scrollWidth>s.clientWidth+1 && f>17){ f-=0.5; s.style.setProperty('font-size',f+'px','important'); }
+  }
+  fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+})();
