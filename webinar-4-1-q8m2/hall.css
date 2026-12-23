@@ -846,3 +846,11 @@ html{scroll-padding-top:90px}
   .hero-copy .info .facts{display:none!important}
   .hero-copy .act{justify-content:center!important}
 }
+/* 23.12: phone, date and time move up under the headline too, as dark pills; the lede drops its second sentence (the tag already says Zoom and free) */
+@media (max-width:760px){
+  .hero-copy .when{display:flex;justify-content:center;gap:6px;margin:8px 0 6px;flex-wrap:wrap}
+  .hero-copy .when span{display:inline-flex;align-items:center;gap:7px;background:#14243a;color:#fff;font:700 18px/1.2 var(--text);padding:7px 13px 7px 12px;border-radius:999px;white-space:nowrap}
+  .hero-copy .when svg{width:20px;height:20px;flex:none;fill:none;stroke:#3FE0CC;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hero-copy .info .facts{display:none!important}
+  .hero-copy .lede2{display:none}
+}
